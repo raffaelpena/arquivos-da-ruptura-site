@@ -1,0 +1,849 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Arquivos da Ruptura — Volume 001</title>
+<meta name="description" content="E-book interativo com 10 realidades que não deveriam existir. Você decide como cada história termina.">
+<meta property="og:title" content="Arquivos da Ruptura — Volume 001">
+<meta property="og:description" content="10 histórias, 20 finais. Você decide.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Crect%20width%3D%2224%22%20height%3D%2224%22%20fill%3D%22%230a0305%22%2F%3E%3Cg%20class%3D%22%22%20transform%3D%22translate(12%2012)%22%20fill%3D%22none%22%20stroke%3D%22%23ff2a2a%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%3E%0A%20%20%20%20%3Ccircle%20r%3D%227%22%2F%3E%3Cline%20x1%3D%220%22%20y1%3D%22-8.75%22%20x2%3D%220%22%20y2%3D%228.75%22%2F%3E%0A%20%20%20%20%3Cline%20x1%3D%22-5.25%22%20y1%3D%22-2.4499999999999997%22%20x2%3D%22-1.4000000000000001%22%20y2%3D%22-2.4499999999999997%22%2F%3E%3Cline%20x1%3D%221.4000000000000001%22%20y1%3D%222.4499999999999997%22%20x2%3D%225.25%22%20y2%3D%222.4499999999999997%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:#08040a;color:#f2edf5;font-family:system-ui,'Segoe UI',Roboto,sans-serif;line-height:1.6;overflow-x:hidden}
+h1,h2,h3,.buy,.opt b,.cap{font-family:'Arial Black','Segoe UI Black',system-ui,sans-serif;font-weight:900;line-height:1.1}
+em{font-style:normal;color:#ffd93b}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+.k{font-family:Consolas,monospace;letter-spacing:.3em;font-size:.75rem;color:#ff5a5a;text-transform:uppercase;margin-bottom:10px}
+section{padding:72px 0;position:relative}
+h2{font-size:clamp(1.7rem,4.5vw,2.7rem);margin-bottom:12px}
+.lead{color:#bdb4c6;max-width:620px}
+.buy{display:inline-block;background:#e8202a;color:#fff;text-decoration:none;padding:17px 30px;border-radius:14px;letter-spacing:.04em;box-shadow:0 10px 34px rgba(255,42,42,.45),inset 0 -4px 0 rgba(0,0,0,.28);transition:transform .15s,filter .15s;text-align:center}
+.buy:hover{transform:translateY(-3px);filter:brightness(1.12)}
+.buy.pulse{animation:pulse 2.2s infinite}
+@keyframes pulse{50%{box-shadow:0 10px 54px rgba(255,42,42,.85),inset 0 -4px 0 rgba(0,0,0,.28)}}
+nav{position:sticky;top:0;z-index:20;background:rgba(8,4,10,.85);backdrop-filter:blur(10px);border-bottom:1px solid #ffffff14}
+nav .wrap{display:flex;align-items:center;gap:10px;padding-top:10px;padding-bottom:10px}
+nav .brand{display:flex;align-items:center;gap:8px;font-weight:800;font-size:.85rem;letter-spacing:.06em;margin-right:auto}
+nav button{background:#ffffff10;border:1px solid #ffffff25;color:#fff;border-radius:10px;padding:9px 13px;cursor:pointer;font:inherit;font-size:.82rem}
+nav .buy{padding:10px 18px;font-size:.82rem;border-radius:10px}
+.hero{padding:56px 0 64px;background:radial-gradient(ellipse at 75% 30%,#4a0d14 0%,transparent 60%)}
+.hero .wrap{display:grid;grid-template-columns:1.2fr .8fr;gap:40px;align-items:center}
+h1{font-size:clamp(2.4rem,7.5vw,4.8rem);text-shadow:0 4px 0 #000;margin-bottom:16px}
+.hero p{font-size:1.15rem;color:#cfc6d8;margin-bottom:26px;max-width:520px}
+.stats{display:flex;gap:26px;margin-top:28px;flex-wrap:wrap}
+.stats b{display:block;font-size:1.7rem;color:#ffd93b;line-height:1}
+.stats span{font-size:.8rem;color:#a89fb3}
+.book{max-width:360px;width:100%;margin:0 auto;border-radius:18px;overflow:hidden;box-shadow:0 30px 80px #000,0 0 60px rgba(255,42,42,.25);transform:rotate(2deg);transition:transform .2s}
+.book svg,.card svg.art{display:block;width:100%;height:auto}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(188px,1fr));gap:16px;margin-top:30px}
+.card{background:#110b15;border:1px solid #ffffff14;border-radius:16px;overflow:hidden;transition:transform .25s,border-color .25s,opacity .6s}
+.card:hover{transform:translateY(-6px);border-color:var(--c)}
+.card div{padding:12px 14px 16px}
+.card small{font-family:Consolas,monospace;color:var(--c);letter-spacing:.15em}
+.card h3{font-size:.95rem;margin:4px 0 8px}
+.card p{font-size:.84rem;color:#b3aabc;line-height:1.45}
+.card p.rule{color:#fff;font-weight:600;margin-bottom:6px}
+.demo{background:linear-gradient(180deg,#08040a,#1a0f2e,#08040a);text-align:center}
+.demo .lead{margin:0 auto}
+.box{max-width:720px;margin:30px auto 0;background:#0c0812;border:1px solid #ffffff1c;border-radius:20px;padding:clamp(20px,5vw,40px)}
+.story{font-family:Georgia,serif;font-size:1.08rem;text-align:left}
+.story p{margin-bottom:12px}
+.count{font-family:Consolas,monospace;font-size:3rem;color:#ff3b3b;text-shadow:0 0 22px #ff3b3b;margin:8px 0 14px}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.opt{background:#17101f;border:2px solid #ffffff22;color:#fff;border-radius:14px;padding:20px 16px;cursor:pointer;font:inherit;transition:.2s}
+.opt:hover{border-color:#ff3b3b;transform:translateY(-3px)}
+.opt i{display:block;font-style:normal;color:#ff5a5a;font-size:1.8rem;font-weight:900}
+.result{display:none}
+.result h3{font-size:1.5rem;margin-bottom:10px}
+.result p{color:#c5bccf;margin-bottom:22px}
+.again{display:block;margin:16px auto 0;background:none;border:0;color:#a89fb3;text-decoration:underline;cursor:pointer}
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:30px}
+.tile{border:1px solid #ffffff18;border-radius:16px;padding:22px;background:#100a14}
+.tile h3{font-size:1.05rem;margin-bottom:8px}
+.tile p{color:#b3aabc;font-size:.92rem}
+details{border-bottom:1px solid #ffffff18;padding:16px 0}
+summary{cursor:pointer;font-weight:700}
+details p{color:#b3aabc;margin-top:8px}
+.final{text-align:center;background:radial-gradient(ellipse at center,#4a0d14,transparent 70%)}
+.final h2{margin-bottom:24px}
+footer{padding:28px 20px 100px;text-align:center;color:#7c7387;font-size:.8rem;border-top:1px solid #ffffff10}
+.float{display:none}
+#glitch{position:fixed;inset:0;z-index:50;display:none;place-items:center;background:#000d;font-family:'Arial Black',sans-serif;font-size:clamp(2.6rem,13vw,8rem);text-shadow:-6px 0 #ff2a2a,6px 0 #00f0ff}
+#glitch.on{display:grid;animation:jit .12s infinite}
+@keyframes jit{50%{transform:translate(5px,-4px)}}
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .7s,transform .7s}
+.reveal.in{opacity:1;transform:none}
+.art .bob{animation:bob 3s ease-in-out infinite}.art .bob2{animation:bob 3.6s ease-in-out -1s infinite}
+.art .pulse{animation:glow 2s ease-in-out infinite}
+@keyframes bob{50%{translate:0 -7px}}@keyframes glow{50%{opacity:.45}}
+@media (max-width:760px){
+  .hero{text-align:center}.hero .wrap{grid-template-columns:1fr}.hero p{margin-left:auto;margin-right:auto}.stats{justify-content:center}.book{max-width:270px}
+  .opts,.three{grid-template-columns:1fr}.grid{grid-template-columns:1fr 1fr;gap:10px}.card p:not(.rule){display:none}
+  nav .brand span,nav .buy{display:none}
+  .float{display:block;position:fixed;left:14px;right:14px;bottom:12px;z-index:30}
+  section{padding:52px 0}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto}.reveal{opacity:1;transform:none}}
+</style></head><body>
+
+<nav><div class="wrap"><div class="brand"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><g class="" transform="translate(12 12)" fill="none" stroke="#ff2a2a" stroke-width="2" stroke-linecap="round">
+    <circle r="8"/><line x1="0" y1="-10" x2="0" y2="10"/>
+    <line x1="-6" y1="-2.8" x2="-1.6" y2="-2.8"/><line x1="1.6" y1="2.8" x2="6" y2="2.8"/></g></svg><span>ARQUIVOS DA RUPTURA</span></div>
+<button id="sound" type="button">🔇 Ativar trilha</button><a class="buy " href="https://pay.kiwify.com.br/K8hcUir" rel="noopener">QUERO O LIVRO</a></div></nav>
+
+<header class="hero"><div class="wrap">
+  <div><div class="k">E-book interativo · Volume 001</div>
+    <h1>A REALIDADE <em>QUEBROU.</em></h1>
+    <p>10 lugares onde uma regra do mundo mudou. Em cada um, alguém precisa fazer uma escolha. <strong>Quem decide é você.</strong></p>
+    <a class="buy pulse" href="https://pay.kiwify.com.br/K8hcUir" rel="noopener">ABRIR OS ARQUIVOS →</a>
+    <div class="stats"><div><b>10</b><span>histórias</span></div><div><b>20</b><span>finais</span></div><div><b>10</b><span>trilhas na versão interativa</span></div></div>
+  </div>
+  <div class="book" id="book"><svg class="art bookcover" viewBox="0 0 400 560" xmlns="http://www.w3.org/2000/svg">
+  <defs><radialGradient id="bcg" cx=".5" cy=".38" r=".75"><stop offset="0" stop-color="#3a0b10"/><stop offset=".6" stop-color="#120509"/><stop offset="1" stop-color="#050203"/></radialGradient></defs>
+  <rect width="400" height="560" fill="url(#bcg)"/><circle cx="260.0" cy="506.5" r="0.9" fill="#fff" opacity="0.27" class="twinkle"/><circle cx="91.3" cy="425.3" r="0.7" fill="#fff" opacity="0.43" class=""/><circle cx="321.0" cy="189.7" r="1.4" fill="#fff" opacity="0.79" class=""/><circle cx="381.1" cy="290.6" r="0.9" fill="#fff" opacity="0.52" class="twinkle"/><circle cx="177.8" cy="327.0" r="0.8" fill="#fff" opacity="0.77" class=""/><circle cx="47.0" cy="437.1" r="0.5" fill="#fff" opacity="0.42" class=""/><circle cx="176.3" cy="302.9" r="1.4" fill="#fff" opacity="0.66" class="twinkle"/><circle cx="294.0" cy="207.9" r="1.7" fill="#fff" opacity="0.23" class=""/><circle cx="25.0" cy="228.2" r="1.8" fill="#fff" opacity="0.26" class=""/><circle cx="312.2" cy="356.7" r="1.8" fill="#fff" opacity="0.46" class="twinkle"/><circle cx="306.5" cy="441.5" r="1.4" fill="#fff" opacity="0.67" class=""/><circle cx="121.4" cy="496.3" r="1.6" fill="#fff" opacity="0.77" class=""/><circle cx="255.6" cy="265.3" r="1.6" fill="#fff" opacity="0.39" class="twinkle"/><circle cx="82.0" cy="280.9" r="0.8" fill="#fff" opacity="0.46" class=""/><circle cx="203.0" cy="494.7" r="1.1" fill="#fff" opacity="0.32" class=""/><circle cx="273.0" cy="402.1" r="1.9" fill="#fff" opacity="0.22" class="twinkle"/><circle cx="287.1" cy="99.7" r="1.0" fill="#fff" opacity="0.78" class=""/><circle cx="136.5" cy="36.9" r="1.1" fill="#fff" opacity="0.78" class=""/><circle cx="231.2" cy="20.3" r="0.5" fill="#fff" opacity="0.42" class="twinkle"/><circle cx="388.4" cy="271.0" r="1.5" fill="#fff" opacity="0.68" class=""/><circle cx="188.5" cy="56.1" r="1.3" fill="#fff" opacity="0.52" class=""/><circle cx="396.8" cy="53.3" r="1.8" fill="#fff" opacity="0.74" class="twinkle"/><circle cx="252.8" cy="48.2" r="1.8" fill="#fff" opacity="0.63" class=""/><circle cx="225.7" cy="365.7" r="1.1" fill="#fff" opacity="0.69" class=""/><circle cx="236.4" cy="314.5" r="1.9" fill="#fff" opacity="0.26" class="twinkle"/><circle cx="146.8" cy="364.7" r="1.3" fill="#fff" opacity="0.40" class=""/><circle cx="114.7" cy="219.0" r="1.6" fill="#fff" opacity="0.38" class=""/><circle cx="16.8" cy="57.2" r="1.9" fill="#fff" opacity="0.84" class="twinkle"/><circle cx="337.0" cy="473.8" r="1.1" fill="#fff" opacity="0.45" class=""/><circle cx="122.3" cy="549.3" r="0.5" fill="#fff" opacity="0.73" class=""/><circle cx="4.6" cy="214.7" r="1.4" fill="#fff" opacity="0.85" class="twinkle"/><circle cx="290.3" cy="188.8" r="0.6" fill="#fff" opacity="0.56" class=""/><circle cx="115.0" cy="50.0" r="0.6" fill="#fff" opacity="0.83" class=""/><circle cx="66.5" cy="40.3" r="1.4" fill="#fff" opacity="0.76" class="twinkle"/><circle cx="273.1" cy="443.1" r="1.0" fill="#fff" opacity="0.48" class=""/><circle cx="359.6" cy="214.4" r="1.4" fill="#fff" opacity="0.44" class=""/><circle cx="69.1" cy="467.4" r="1.2" fill="#fff" opacity="0.33" class="twinkle"/><circle cx="152.3" cy="490.0" r="1.7" fill="#fff" opacity="0.69" class=""/><circle cx="322.7" cy="295.9" r="0.7" fill="#fff" opacity="0.72" class=""/><circle cx="279.1" cy="189.3" r="0.5" fill="#fff" opacity="0.73" class="twinkle"/><circle cx="194.4" cy="142.7" r="0.6" fill="#fff" opacity="0.25" class=""/><circle cx="271.0" cy="107.7" r="1.2" fill="#fff" opacity="0.74" class=""/><circle cx="163.2" cy="139.4" r="1.9" fill="#fff" opacity="0.32" class="twinkle"/><circle cx="266.1" cy="334.8" r="1.9" fill="#fff" opacity="0.33" class=""/><circle cx="71.1" cy="23.2" r="0.8" fill="#fff" opacity="0.26" class=""/><circle cx="388.0" cy="131.0" r="1.6" fill="#fff" opacity="0.28" class="twinkle"/><circle cx="234.2" cy="319.4" r="1.8" fill="#fff" opacity="0.70" class=""/><circle cx="389.8" cy="415.7" r="0.5" fill="#fff" opacity="0.46" class=""/><circle cx="20.3" cy="537.4" r="0.7" fill="#fff" opacity="0.37" class="twinkle"/><circle cx="365.2" cy="470.0" r="1.6" fill="#fff" opacity="0.42" class=""/><circle cx="293.6" cy="538.6" r="1.3" fill="#fff" opacity="0.41" class=""/><circle cx="126.6" cy="51.9" r="1.9" fill="#fff" opacity="0.36" class="twinkle"/><circle cx="125.8" cy="39.9" r="0.6" fill="#fff" opacity="0.65" class=""/><circle cx="49.3" cy="205.3" r="1.2" fill="#fff" opacity="0.55" class=""/><circle cx="173.7" cy="167.9" r="1.4" fill="#fff" opacity="0.71" class="twinkle"/><circle cx="182.8" cy="522.3" r="1.4" fill="#fff" opacity="0.47" class=""/><circle cx="323.6" cy="348.9" r="1.2" fill="#fff" opacity="0.68" class=""/><circle cx="28.1" cy="138.7" r="2.0" fill="#fff" opacity="0.48" class="twinkle"/><circle cx="2.7" cy="50.6" r="0.5" fill="#fff" opacity="0.35" class=""/><circle cx="183.0" cy="223.0" r="0.8" fill="#fff" opacity="0.54" class=""/><circle cx="356.7" cy="337.7" r="1.4" fill="#fff" opacity="0.86" class="twinkle"/><circle cx="252.2" cy="118.2" r="1.9" fill="#fff" opacity="0.74" class=""/><circle cx="294.2" cy="200.7" r="1.1" fill="#fff" opacity="0.61" class=""/><circle cx="225.9" cy="18.1" r="0.7" fill="#fff" opacity="0.89" class="twinkle"/><circle cx="398.0" cy="538.4" r="0.5" fill="#fff" opacity="0.71" class=""/><circle cx="124.0" cy="95.5" r="1.5" fill="#fff" opacity="0.66" class=""/><circle cx="302.6" cy="113.4" r="1.1" fill="#fff" opacity="0.36" class="twinkle"/><circle cx="306.8" cy="4.6" r="0.4" fill="#fff" opacity="0.74" class=""/><circle cx="338.9" cy="280.6" r="1.4" fill="#fff" opacity="0.45" class=""/><circle cx="53.4" cy="436.8" r="1.9" fill="#fff" opacity="0.42" class="twinkle"/>
+  <g class="crack" stroke="#ff2a2a" stroke-width="3" fill="none" opacity=".85"><path d="M200 0 L188 70 L214 120 L192 190 L220 250 L196 330 L216 400 L190 470 L206 560"/><path d="M214 120 L260 140 L300 128 M192 190 L140 214 L96 206 M220 250 L276 270" stroke-width="2"/></g>
+  <g class="pulse" transform="translate(200 175)" fill="none" stroke="#ff2a2a" stroke-width="9.92" stroke-linecap="round">
+    <circle r="62"/><line x1="0" y1="-77.5" x2="0" y2="77.5"/>
+    <line x1="-46.5" y1="-21.7" x2="-12.4" y2="-21.7"/><line x1="12.4" y1="21.7" x2="46.5" y2="21.7"/></g>
+  <g class="char bob2" transform="translate(60 520) scale(0.62 0.62)">
+  <ellipse cx="0" cy="2" rx="46" ry="8" fill="#000" opacity=".28"/>
+  <rect x="-30" y="-64" width="28" height="64" rx="5" fill="#2b2f3a"/><rect x="2" y="-64" width="28" height="64" rx="5" fill="#1e2129"/>
+  <rect x="-32" y="-12" width="31" height="13" rx="4" fill="#1b1b22"/><rect x="1" y="-12" width="31" height="13" rx="4" fill="#15151b"/>
+  <rect x="-52" y="-126" width="17" height="60" rx="6" fill="#4b5bd6"/><rect x="-51" y="-76" width="15" height="14" rx="5" fill="#f1c79b"/><rect x="-34" y="-128" width="68" height="68" rx="7" fill="#4b5bd6"/><rect x="22" y="-128" width="12" height="68" rx="5" fill="#36429a"/><rect x="35" y="-126" width="17" height="60" rx="6" fill="#36429a"/><rect x="36" y="-76" width="15" height="14" rx="5" fill="#c6a37f"/>
+  <rect x="-44" y="-214" width="88" height="84" rx="16" fill="#f1c79b"/>
+  <path d="M30 -214 H28 Q44 -214 44 -198 V-146 Q44 -130 28 -130 H30 Z" fill="#c6a37f"/>
+  <rect x="-46" y="-224" width="92" height="32" rx="12" fill="#2b1d14"/><rect x="-46" y="-206" width="14" height="30" rx="5" fill="#2b1d14"/><rect x="32" y="-206" width="14" height="30" rx="5" fill="#20160f"/><rect x="-34" y="-200" width="22" height="14" rx="5" fill="#2b1d14"/><rect x="-12" y="-200" width="22" height="10" rx="5" fill="#2b1d14"/><rect x="10" y="-200" width="22" height="13" rx="5" fill="#20160f"/><rect x="-36" y="-222" width="50" height="7" rx="3" fill="#4b3f37" opacity=".45"/>
+  <g class="eye"><ellipse cx="-17" cy="-172" rx="12.5" ry="17" fill="#fff" stroke="#1d1d24" stroke-width="2.5"/>
+    <circle cx="-16" cy="-170" r="6.5" fill="#6dd3ff"/><circle cx="-16" cy="-170" r="3.25" fill="#111"/>
+    <circle cx="-19.5" cy="-174.5" r="2.2" fill="#fff"/></g><g class="eye"><ellipse cx="17" cy="-172" rx="12.5" ry="17" fill="#fff" stroke="#1d1d24" stroke-width="2.5"/>
+    <circle cx="18" cy="-170" r="6.5" fill="#6dd3ff"/><circle cx="18" cy="-170" r="3.25" fill="#111"/>
+    <circle cx="14.5" cy="-174.5" r="2.2" fill="#fff"/></g>
+  <line x1="-28" y1="-200" x2="-6" y2="-205" stroke="#2a1a14" stroke-width="5" stroke-linecap="round"/><line x1="6" y1="-205" x2="28" y2="-200" stroke="#2a1a14" stroke-width="5" stroke-linecap="round"/>
+  <ellipse cx="-30" cy="-152" rx="6" ry="3.5" fill="#ff8a8a" opacity=".35"/><ellipse cx="30" cy="-152" rx="6" ry="3.5" fill="#ff8a8a" opacity=".35"/>
+  <ellipse cx="0" cy="-146" rx="7" ry="9" fill="#3a1d12"/><ellipse cx="0" cy="-142" rx="4" ry="3" fill="#c0504d"/>
+</g><g class="char bob" transform="translate(130 504) scale(0.62 0.62)">
+  <ellipse cx="0" cy="2" rx="46" ry="8" fill="#000" opacity=".28"/>
+  <rect x="-30" y="-64" width="28" height="64" rx="5" fill="#2b2f3a"/><rect x="2" y="-64" width="28" height="64" rx="5" fill="#1e2129"/>
+  <rect x="-32" y="-12" width="31" height="13" rx="4" fill="#1b1b22"/><rect x="1" y="-12" width="31" height="13" rx="4" fill="#15151b"/>
+  <rect x="-52" y="-126" width="17" height="60" rx="6" fill="#38b6a6"/><rect x="-51" y="-76" width="15" height="14" rx="5" fill="#f1c79b"/><rect x="-34" y="-128" width="68" height="68" rx="7" fill="#38b6a6"/><rect x="22" y="-128" width="12" height="68" rx="5" fill="#288378"/><rect x="35" y="-126" width="17" height="60" rx="6" fill="#288378"/><rect x="36" y="-76" width="15" height="14" rx="5" fill="#c6a37f"/>
+  <rect x="-44" y="-214" width="88" height="84" rx="16" fill="#f1c79b"/>
+  <path d="M30 -214 H28 Q44 -214 44 -198 V-146 Q44 -130 28 -130 H30 Z" fill="#c6a37f"/>
+  <path d="M-46 -186 L-46 -214 L-30 -232 L-20 -218 L-6 -238 L6 -220 L20 -236 L28 -218 L44 -228 L46 -186 L36 -196 L22 -190 L8 -198 L-8 -190 L-22 -198 L-34 -190 Z" fill="#22324a"/><path d="M36 -196 L46 -186 L46 -228 L44 -228 L28 -218 Z" fill="#1a2638"/>
+  <g class="eye"><ellipse cx="-17" cy="-172" rx="12.5" ry="17" fill="#fff" stroke="#1d1d24" stroke-width="2.5"/>
+    <circle cx="-16" cy="-170" r="6.5" fill="#56a8ff"/><circle cx="-16" cy="-170" r="3.25" fill="#111"/>
+    <circle cx="-19.5" cy="-174.5" r="2.2" fill="#fff"/></g><g class="eye"><ellipse cx="17" cy="-172" rx="12.5" ry="17" fill="#fff" stroke="#1d1d24" stroke-width="2.5"/>
+    <circle cx="18" cy="-170" r="6.5" fill="#56a8ff"/><circle cx="18" cy="-170" r="3.25" fill="#111"/>
+    <circle cx="14.5" cy="-174.5" r="2.2" fill="#fff"/></g>
+  <line x1="-28" y1="-203" x2="-6" y2="-206" stroke="#2a1a14" stroke-width="5" stroke-linecap="round"/><line x1="6" y1="-206" x2="28" y2="-203" stroke="#2a1a14" stroke-width="5" stroke-linecap="round"/>
+  <ellipse cx="-30" cy="-152" rx="6" ry="3.5" fill="#ff8a8a" opacity=".35"/><ellipse cx="30" cy="-152" rx="6" ry="3.5" fill="#ff8a8a" opacity=".35"/>
+  <rect x="-10" y="-154" width="20" height="16" rx="6" fill="#3a1d12"/>
+</g><g class="char bob2" transform="translate(200 520) scale(0.62 0.62)">
+  <ellipse cx="0" cy="2" rx="46" ry="8" fill="#000" opacity=".28"/>
+  <rect x="-30" y="-64" width="28" height="64" rx="5" fill="#2b2f3a"/><rect x="2" y="-64" width="28" height="64" rx="5" fill="#1e2129"/>
+  <rect x="-32" y="-12" width="31" height="13" rx="4" fill="#1b1b22"/><rect x="1" y="-12" width="31" height="13" rx="4" fill="#15151b"/>
+  <rect x="-52" y="-126" width="17" height="60" rx="6" fill="#7e57c2"/><rect x="-51" y="-76" width="15" height="14" rx="5" fill="#f1c79b"/><rect x="-34" y="-128" width="68" height="68" rx="7" fill="#7e57c2"/><rect x="22" y="-128" width="12" height="68" rx="5" fill="#5b3f8c"/><rect x="35" y="-126" width="17" height="60" rx="6" fill="#5b3f8c"/><rect x="36" y="-76" width="15" height="14" rx="5" fill="#c6a37f"/>
+  <rect x="-44" y="-214" width="88" height="84" rx="16" fill="#f1c79b"/>
+  <path d="M30 -214 H28 Q44 -214 44 -198 V-146 Q44 -130 28 -130 H30 Z" fill="#c6a37f"/>
+  <rect x="-46" y="-224" width="92" height="32" rx="12" fill="#5a3a22"/><rect x="-46" y="-206" width="14" height="30" rx="5" fill="#5a3a22"/><rect x="32" y="-206" width="14" height="30" rx="5" fill="#442c1a"/><rect x="-34" y="-200" width="22" height="14" rx="5" fill="#5a3a22"/><rect x="-12" y="-200" width="22" height="10" rx="5" fill="#5a3a22"/><rect x="10" y="-200" width="22" height="13" rx="5" fill="#442c1a"/><rect x="-36" y="-222" width="50" height="7" rx="3" fill="#735843" opacity=".45"/>
+  <g class="eye"><ellipse cx="-17" cy="-172" rx="12.5" ry="17" fill="#fff" stroke="#1d1d24" stroke-width="2.5"/>
+    <circle cx="-16" cy="-170" r="6.5" fill="#7bd389"/><circle cx="-16" cy="-170" r="3.25" fill="#111"/>
+    <circle cx="-19.5" cy="-174.5" r="2.2" fill="#fff"/></g><g class="eye"><ellipse cx="17" cy="-172" rx="12.5" ry="17" fill="#fff" stroke="#1d1d24" stroke-width="2.5"/>
+    <circle cx="18" cy="-170" r="6.5" fill="#7bd389"/><circle cx="18" cy="-170" r="3.25" fill="#111"/>
+    <circle cx="14.5" cy="-174.5" r="2.2" fill="#fff"/></g>
+  <line x1="-28" y1="-200" x2="-6" y2="-205" stroke="#2a1a14" stroke-width="5" stroke-linecap="round"/><line x1="6" y1="-205" x2="28" y2="-200" stroke="#2a1a14" stroke-width="5" stroke-linecap="round"/>
+  <ellipse cx="-30" cy="-152" rx="6" ry="3.5" fill="#ff8a8a" opacity=".35"/><ellipse cx="30" cy="-152" rx="6" ry="3.5" fill="#ff8a8a" opacity=".35"/>
+  <ellipse cx="0" cy="-146" rx="7" ry="9" fill="#3a1d12"/><ellipse cx="0" cy="-142" rx="4" ry="3" fill="#c0504d"/>
+</g><g class="char bob" transform="translate(270 504) scale(0.62 0.62)">
+  <ellipse cx="0" cy="2" rx="46" ry="8" fill="#000" opacity=".28"/>
+  <rect x="-30" y="-64" width="28" height="64" rx="5" fill="#2b2f3a"/><rect x="2" y="-64" width="28" height="64" rx="5" fill="#1e2129"/>
+  <rect x="-32" y="-12" width="31" height="13" rx="4" fill="#1b1b22"/><rect x="1" y="-12" width="31" height="13" rx="4" fill="#15151b"/>
+  <rect x="-52" y="-126" width="17" height="60" rx="6" fill="#d94f3d"/><rect x="-51" y="-76" width="15" height="14" rx="5" fill="#f1c79b"/><rect x="-34" y="-128" width="68" height="68" rx="7" fill="#d94f3d"/><rect x="22" y="-128" width="12" height="68" rx="5" fill="#9c392c"/><rect x="35" y="-126" width="17" height="60" rx="6" fill="#9c392c"/><rect x="36" y="-76" width="15" height="14" rx="5" fill="#c6a37f"/>
+  <rect x="-44" y="-214" width="88" height="84" rx="16" fill="#f1c79b"/>
+  <path d="M30 -214 H28 Q44 -214 44 -198 V-146 Q44 -130 28 -130 H30 Z" fill="#c6a37f"/>
+  <rect x="-46" y="-228" width="92" height="32" rx="12" fill="#1f1a18"/><rect x="-46" y="-204" width="104" height="10" rx="5" fill="#171412"/><circle cx="0" cy="-228" r="5" fill="#413c3b"/>
+  <g class="eye"><ellipse cx="-17" cy="-172" rx="12.5" ry="14" fill="#fff" stroke="#1d1d24" stroke-width="2.5"/>
+    <circle cx="-16" cy="-170" r="8.5" fill="#4fc3f7"/><circle cx="-16" cy="-170" r="4.25" fill="#111"/>
+    <circle cx="-19.5" cy="-174.5" r="3" fill="#fff"/></g><g class="eye"><ellipse cx="17" cy="-172" rx="12.5" ry="14" fill="#fff" stroke="#1d1d24" stroke-width="2.5"/>
+    <circle cx="18" cy="-170" r="8.5" fill="#4fc3f7"/><circle cx="18" cy="-170" r="4.25" fill="#111"/>
+    <circle cx="14.5" cy="-174.5" r="3" fill="#fff"/></g>
+  <line x1="-28" y1="-199" x2="-6" y2="-195" stroke="#2a1a14" stroke-width="5" stroke-linecap="round"/><line x1="6" y1="-195" x2="28" y2="-199" stroke="#2a1a14" stroke-width="5" stroke-linecap="round"/>
+  <ellipse cx="-30" cy="-152" rx="6" ry="3.5" fill="#ff8a8a" opacity=".35"/><ellipse cx="30" cy="-152" rx="6" ry="3.5" fill="#ff8a8a" opacity=".35"/>
+  <path d="M-10 -146 L10 -146" stroke="#3a1d12" stroke-width="4.5" stroke-linecap="round"/>
+</g><g class="char bob2" transform="translate(340 520) scale(0.62 0.62)">
+  <ellipse cx="0" cy="2" rx="46" ry="8" fill="#000" opacity=".28"/>
+  <rect x="-30" y="-64" width="28" height="64" rx="5" fill="#2b2f3a"/><rect x="2" y="-64" width="28" height="64" rx="5" fill="#1e2129"/>
+  <rect x="-32" y="-12" width="31" height="13" rx="4" fill="#1b1b22"/><rect x="1" y="-12" width="31" height="13" rx="4" fill="#15151b"/>
+  <rect x="-52" y="-126" width="17" height="60" rx="6" fill="#3c6e71"/><rect x="-51" y="-76" width="15" height="14" rx="5" fill="#f1c79b"/><rect x="-34" y="-128" width="68" height="68" rx="7" fill="#3c6e71"/><rect x="22" y="-128" width="12" height="68" rx="5" fill="#2b4f51"/><rect x="35" y="-126" width="17" height="60" rx="6" fill="#2b4f51"/><rect x="36" y="-76" width="15" height="14" rx="5" fill="#c6a37f"/>
+  <rect x="-44" y="-214" width="88" height="84" rx="16" fill="#f1c79b"/>
+  <path d="M30 -214 H28 Q44 -214 44 -198 V-146 Q44 -130 28 -130 H30 Z" fill="#c6a37f"/>
+  <rect x="-48" y="-224" width="96" height="34" rx="12" fill="#2c1810"/><rect x="-50" y="-206" width="16" height="82" rx="6" fill="#2c1810"/><rect x="34" y="-206" width="16" height="82" rx="6" fill="#21120c"/><rect x="-34" y="-198" width="30" height="14" rx="5" fill="#2c1810"/><rect x="2" y="-198" width="26" height="10" rx="5" fill="#2c1810"/><rect x="-40" y="-222" width="60" height="8" rx="4" fill="#4c3b34" opacity=".5"/>
+  <g class="eye"><ellipse cx="-17" cy="-172" rx="12.5" ry="14" fill="#fff" stroke="#1d1d24" stroke-width="2.5"/>
+    <circle cx="-16" cy="-170" r="8.5" fill="#a7d8de"/><circle cx="-16" cy="-170" r="4.25" fill="#111"/>
+    <circle cx="-19.5" cy="-174.5" r="3" fill="#fff"/></g><g class="eye"><ellipse cx="17" cy="-172" rx="12.5" ry="14" fill="#fff" stroke="#1d1d24" stroke-width="2.5"/>
+    <circle cx="18" cy="-170" r="8.5" fill="#a7d8de"/><circle cx="18" cy="-170" r="4.25" fill="#111"/>
+    <circle cx="14.5" cy="-174.5" r="3" fill="#fff"/></g>
+  <line x1="-28" y1="-194" x2="-6" y2="-201" stroke="#2a1a14" stroke-width="5" stroke-linecap="round"/><line x1="6" y1="-201" x2="28" y2="-194" stroke="#2a1a14" stroke-width="5" stroke-linecap="round"/>
+  <ellipse cx="-30" cy="-152" rx="6" ry="3.5" fill="#ff8a8a" opacity=".35"/><ellipse cx="30" cy="-152" rx="6" ry="3.5" fill="#ff8a8a" opacity=".35"/>
+  <path d="M-11 -142 Q0 -152 11 -142" stroke="#3a1d12" stroke-width="4" fill="none" stroke-linecap="round"/>
+</g>
+  </svg></div>
+</div></header>
+
+<section><div class="wrap">
+  <div class="k">Os arquivos</div><h2>10 realidades que <em>não deveriam existir</em></h2>
+  <p class="lead">Cada história se lê sozinha. Mas algo liga todas elas, e o Arquivo 010 guarda a origem.</p>
+  <div class="grid"><article class="card reveal" style="--c:#ff3b3b"><svg class="art art-001" viewBox="0 0 400 560" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Ilustração do Arquivo 001">
+  <defs><linearGradient id="s001s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#120a2b"/><stop offset=".65" stop-color="#3b1d63"/><stop offset="1" stop-color="#5b2a6e"/></linearGradient></defs>
+  <rect width="400" height="560" fill="url(#s001s)"/><circle cx="132.4" cy="56.5" r="1.9" fill="#fff" opacity="0.47" class="twinkle"/><circle cx="263.3" cy="65.9" r="1.9" fill="#fff" opacity="0.50" class=""/><circle cx="150.6" cy="125.5" r="1.9" fill="#fff" opacity="0.70" class=""/><circle cx="144.9" cy="164.9" r="1.5" fill="#fff" opacity="0.21" class="twinkle"/><circle cx="359.7" cy="190.3" r="1.8" fill="#fff" opacity="0.31" class=""/><circle cx="93.9" cy="83.1" r="1.7" fill="#fff" opacity="0.64" class=""/><circle cx="320.3" cy="90.4" r="0.9" fill="#fff" opacity="0.71" class="twinkle"/><circle cx="41.4" cy="189.6" r="1.2" fill="#fff" opacity="0.57" class=""/><circle cx="111.4" cy="146.6" r="0.4" fill="#fff" opacity="0.47" class=""/><circle cx="125.4" cy="6.2" r="1.1" fill="#fff" opacity="0.32" class="twinkle"/><circle cx="374.8" cy="237.1" r="1.3" fill="#fff" opacity="0.33" class=""/><circle cx="69.5" cy="229.3" r="0.7" fill="#fff" opacity="0.66" class=""/><circle cx="226.8" cy="85.7" r="1.6" fill="#fff" opacity="0.22" class="twinkle"/><circle cx="26.8" cy="246.0" r="1.5" fill="#fff" opacity="0.76" class=""/><circle cx="235.1" cy="244.7" r="1.9" fill="#fff" opacity="0.28" class=""/><circle cx="91.1" cy="242.3" r="1.9" fill="#fff" opacity="0.87" class="twinkle"/><circle cx="64.0" cy="129.7" r="1.3" fill="#fff" opacity="0.24" class=""/><circle cx="74.8" cy="105.9" r="0.4" fill="#fff" opacity="0.50" class=""/><circle cx="385.1" cy="129.2" r="1.4" fill="#fff" opacity="0.64" class="twinkle"/><circle cx="353.0" cy="61.6" r="1.7" fill="#fff" opacity="0.62" class=""/><circle cx="255.1" cy="246.5" r="0.5" fill="#fff" opacity="0.38" class=""/><circle cx="175.4" cy="179.9" r="1.2" fill="#fff" opacity="0.69" class="twinkle"/><circle cx="360.6" cy="215.0" r="0.7" fill="#fff" opacity="0.28" class=""/><circle cx="242.9" cy="59.6" r="1.6" fill="#fff" opacity="0.39" class=""/><circle cx="128.6" cy="47.6" r="0.8" fill="#fff" opacity="0.80" class="twinkle"/><circle cx="353.3" cy="243.1" r="0.8" fill="#fff" opacity="0.37" class=""/><circle cx="304.8" cy="238.6" r="1.5" fill="#fff" opacity="0.30" class=""/><circle cx="111.4" cy="165.6" r="1.2" fill="#fff" opacity="0.72" class="twinkle"/><circle cx="197.9" cy="59.5" r="1.6" fill="#fff" opacity="0.68" class=""/><circle cx="307.4" cy="176.9" r="1.4" fill="#fff" opacity="0.57" class=""/><circle cx="390.6" cy="187.4" r="1.9" fill="#fff" opacity="0.23" class="twinkle"/><circle cx="161.0" cy="97.3" r="0.9" fill="#fff" opacity="0.26" class=""/><circle cx="117.4" cy="47.8" r="0.7" fill="#fff" opacity="0.27" class=""/><circle cx="32.7" cy="26.2" r="0.7" fill="#fff" opacity="0.50" class="twinkle"/><circle cx="109.3" cy="9.9" r="1.4" fill="#fff" opacity="0.28" class=""/><circle cx="1.5" cy="24.7" r="0.4" fill="#fff" opacity="0.57" class=""/><circle cx="104.5" cy="115.4" r="0.4" fill="#fff" opacity="0.58" class="twinkle"/><circle cx="309.5" cy="230.7" r="0.9" fill="#fff" opacity="0.50" class=""/><circle cx="226.4" cy="20.7" r="1.7" fill="#fff" opacity="0.53" class=""/><circle cx="72.5" cy="108.2" r="2.0" fill="#fff" opacity="0.24" class="twinkle"/><circle cx="228.1" cy="152.9" r="0.6" fill="#fff" opacity="0.71" class=""/><circle cx="258.6" cy="209.4" r="0.9" fill="#fff" opacity="0.61" class=""/><circle cx="203.5" cy="178.1" r="1.7" fill="#fff" opacity="0.66" class="twinkle"/><circle cx="132.0" cy="210.0" r="1.5" fill="#fff" opacity="0.65" class=""/><circle cx="364.9" cy="244.0" r="0.4" fill="#fff" opacity="0.60" class=""/><circle cx="364.2" cy="238.4" r="0.7" fill="#fff" opacity="0.89" class="twinkle"/><circle cx="287.7" cy="55.2" r="1.4" fill="#fff" opacity="0.80" class=""/><circle cx="12.0" cy="37.9" r="1.6" fill="#fff" opacity="0.25" class=""/><circle cx="21.1" cy="202.4" r="1.6" fill="#fff" opacity="0.71" class="twinkle"/><circle cx="161.9" cy="121.9" r="1.4" fill="#fff" opacity="0.22" class=""/><circle cx="266.5" cy="24.3" r="0.5" fill="#fff" opacity="0.72" class=""/><circle cx="241.0" cy="243.4" r="0.6" fill="#fff" opacity="0.59" class="twinkle"/><circle cx="21.3" cy="63.4" r="1.0" fill="#fff" opacity="0.78" class=""/><circle cx="195.0" cy="116.7" r="1.5" fill="#fff" opacity="0.40" class=""/><circle cx="90.5" cy="14.8" r="0.5" fill="#fff" opacity="0.28" class="twinkle"/><circle cx="132.5" cy="53.1" r="1.2" fill="#fff" opacity="0.86" class=""/><circle cx="64.3" cy="228.3" r="0.9" fill="#fff" opacity="0.44" class=""/><circle cx="236.3" cy="209.9" r="0.6" fill="#fff" opacity="0.26" class="twinkle"/><circle cx="362.3" cy="4.2" r="1.6" fill="#fff" opacity="0.20" class=""/><circle cx="141.0" cy="12.6" r="1.2" fill="#fff" opacity="0.60" class=""/>
+  <circle cx="320" cy="80" r="34" fill="#f6efd0" opacity=".9"/><circle cx="334" cy="72" r="30" fill="#2a1647" opacity=".95"/>
+  <g fill="#1c1238"><rect x="0" y="250" width="48" height="320"/><rect x="52" y="210" width="48" height="320"/><rect x="98" y="170" width="48" height="320"/><rect x="160" y="180" width="70" height="320"/><rect x="214" y="210" width="48" height="320"/><rect x="268" y="170" width="48" height="320"/><rect x="320" y="250" width="48" height="320"/><rect x="360" y="210" width="48" height="320"/></g>
+  <g class="flicker"><rect x="8" y="230" width="10" height="12" fill="#ffd86b" opacity=".85"/><rect x="45" y="283" width="10" height="12" fill="#ffd86b" opacity=".85"/><rect x="82" y="336" width="10" height="12" fill="#ffd86b" opacity=".85"/><rect x="119" y="239" width="10" height="12" fill="#ffd86b" opacity=".85"/><rect x="156" y="292" width="10" height="12" fill="#ffd86b" opacity=".85"/><rect x="193" y="345" width="10" height="12" fill="#ffd86b" opacity=".85"/><rect x="230" y="248" width="10" height="12" fill="#ffd86b" opacity=".85"/><rect x="267" y="301" width="10" height="12" fill="#ffd86b" opacity=".85"/><rect x="304" y="354" width="10" height="12" fill="#ffd86b" opacity=".85"/><rect x="341" y="257" width="10" height="12" fill="#ffd86b" opacity=".85"/><rect x="378" y="310" width="10" height="12" fill="#ffd86b" opacity=".85"/><rect x="31" y="363" width="10" height="12" fill="#ffd86b" opacity=".85"/><rect x="68" y="266" width="10" height="12" fill="#ffd86b" opacity=".85"/><rect x="105" y="319" width="10" height="12" fill="#ffd86b" opacity=".85"/><rect x="142" y="372" width="10" height="12" fill="#ffd86b" opacity=".85"/><rect x="179" y="275" width="10" height="12" fill="#ffd86b" opacity=".85"/><rect x="216" y="328" width="10" height="12" fill="#ffd86b" opacity=".85"/><rect x="253" y="231" width="10" height="12" fill="#ffd86b" opacity=".85"/><rect x="290" y="284" width="10" height="12" fill="#ffd86b" opacity=".85"/><rect x="327" y="337" width="10" height="12" fill="#ffd86b" opacity=".85"/><rect x="364" y="240" width="10" height="12" fill="#ffd86b" opacity=".85"/><rect x="17" y="293" width="10" height="12" fill="#ffd86b" opacity=".85"/><rect x="54" y="346" width="10" height="12" fill="#ffd86b" opacity=".85"/><rect x="91" y="249" width="10" height="12" fill="#ffd86b" opacity=".85"/><rect x="128" y="302" width="10" height="12" fill="#ffd86b" opacity=".85"/><rect x="165" y="355" width="10" height="12" fill="#ffd86b" opacity=".85"/><rect x="202" y="258" width="10" height="12" fill="#ffd86b" opacity=".85"/><rect x="239" y="311" width="10" height="12" fill="#ffd86b" opacity=".85"/><rect x="276" y="364" width="10" height="12" fill="#ffd86b" opacity=".85"/><rect x="313" y="267" width="10" height="12" fill="#ffd86b" opacity=".85"/><rect x="350" y="320" width="10" height="12" fill="#ffd86b" opacity=".85"/><rect x="387" y="373" width="10" height="12" fill="#ffd86b" opacity=".85"/><rect x="40" y="276" width="10" height="12" fill="#ffd86b" opacity=".85"/><rect x="77" y="329" width="10" height="12" fill="#ffd86b" opacity=".85"/></g>
+  <rect x="166" y="168" width="64" height="34" rx="4" fill="#ff2a2a" class="pulse"/><text x="198" y="193" text-anchor="middle" font-family="Consolas,monospace" font-size="22" font-weight="700" fill="#fff">03:17</text>
+  <rect x="0" y="470" width="400" height="90" fill="#140c26"/>
+  <g class="char bob" transform="translate(200 520) scale(1.15 1.15)">
+  <ellipse cx="0" cy="2" rx="46" ry="8" fill="#000" opacity=".28"/>
+  <rect x="-30" y="-64" width="28" height="64" rx="5" fill="#2b2f3a"/><rect x="2" y="-64" width="28" height="64" rx="5" fill="#1e2129"/>
+  <rect x="-32" y="-12" width="31" height="13" rx="4" fill="#1b1b22"/><rect x="1" y="-12" width="31" height="13" rx="4" fill="#15151b"/>
+  <rect x="-52" y="-126" width="17" height="60" rx="6" fill="#4b5bd6"/><rect x="-51" y="-76" width="15" height="14" rx="5" fill="#f1c79b"/><rect x="-34" y="-128" width="68" height="68" rx="7" fill="#4b5bd6"/><rect x="22" y="-128" width="12" height="68" rx="5" fill="#36429a"/><rect x="35" y="-126" width="17" height="60" rx="6" fill="#36429a"/><rect x="36" y="-76" width="15" height="14" rx="5" fill="#c6a37f"/>
+  <rect x="-44" y="-214" width="88" height="84" rx="16" fill="#f1c79b"/>
+  <path d="M30 -214 H28 Q44 -214 44 -198 V-146 Q44 -130 28 -130 H30 Z" fill="#c6a37f"/>
+  <rect x="-46" y="-224" width="92" height="32" rx="12" fill="#2b1d14"/><rect x="-46" y="-206" width="14" height="30" rx="5" fill="#2b1d14"/><rect x="32" y="-206" width="14" height="30" rx="5" fill="#20160f"/><rect x="-34" y="-200" width="22" height="14" rx="5" fill="#2b1d14"/><rect x="-12" y="-200" width="22" height="10" rx="5" fill="#2b1d14"/><rect x="10" y="-200" width="22" height="13" rx="5" fill="#20160f"/><rect x="-36" y="-222" width="50" height="7" rx="3" fill="#4b3f37" opacity=".45"/>
+  <g class="eye"><ellipse cx="-17" cy="-172" rx="12.5" ry="17" fill="#fff" stroke="#1d1d24" stroke-width="2.5"/>
+    <circle cx="-16" cy="-170" r="6.5" fill="#6dd3ff"/><circle cx="-16" cy="-170" r="3.25" fill="#111"/>
+    <circle cx="-19.5" cy="-174.5" r="2.2" fill="#fff"/></g><g class="eye"><ellipse cx="17" cy="-172" rx="12.5" ry="17" fill="#fff" stroke="#1d1d24" stroke-width="2.5"/>
+    <circle cx="18" cy="-170" r="6.5" fill="#6dd3ff"/><circle cx="18" cy="-170" r="3.25" fill="#111"/>
+    <circle cx="14.5" cy="-174.5" r="2.2" fill="#fff"/></g>
+  <line x1="-28" y1="-200" x2="-6" y2="-205" stroke="#2a1a14" stroke-width="5" stroke-linecap="round"/><line x1="6" y1="-205" x2="28" y2="-200" stroke="#2a1a14" stroke-width="5" stroke-linecap="round"/>
+  <ellipse cx="-30" cy="-152" rx="6" ry="3.5" fill="#ff8a8a" opacity=".35"/><ellipse cx="30" cy="-152" rx="6" ry="3.5" fill="#ff8a8a" opacity=".35"/>
+  <ellipse cx="0" cy="-146" rx="7" ry="9" fill="#3a1d12"/><ellipse cx="0" cy="-142" rx="4" ry="3" fill="#c0504d"/>
+</g>
+  <text x="200" y="92" text-anchor="middle" font-family="'Arial Black','Segoe UI Black',Impact,sans-serif" font-size="34" font-weight="900" paint-order="stroke" stroke="#000" stroke-width="8.5" stroke-linejoin="round"><tspan fill="#fff">NINGUÉM</tspan> <tspan fill="#ffd93b">DORME</tspan></text></svg><div><small>ARQUIVO 001</small><h3>A Cidade Onde Ninguém Dorme</h3><p class="rule">Ninguém consegue dormir.</p><p>Theo encontra o pai fazendo café às quatro da manhã, com a mesma roupa de ontem.</p></div></article><article class="card reveal" style="--c:#4fb7ff"><svg class="art art-002" viewBox="0 0 400 560" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Ilustração do Arquivo 002">
+  <defs><linearGradient id="s002s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2f7fd6"/><stop offset="1" stop-color="#9ad6ff"/></linearGradient></defs>
+  <rect width="400" height="560" fill="url(#s002s)"/>
+  <g class="drift" fill="#fff" opacity=".85"><rect x="30" y="140" width="90" height="26" rx="13"/><rect x="60" y="124" width="46" height="30" rx="15"/><rect x="270" y="200" width="100" height="26" rx="13"/></g>
+  <g class="float"><rect x="250" y="70" width="90" height="38" rx="8" fill="#e84a3c" transform="rotate(-18 295 89)"/><rect x="262" y="58" width="50" height="22" rx="5" fill="#bfe6ff" transform="rotate(-18 287 69)"/><circle cx="262" cy="112" r="9" fill="#222"/><circle cx="318" cy="94" r="9" fill="#222"/></g>
+  <g class="float2"><rect x="40" y="230" width="34" height="40" rx="4" fill="#ffd166" transform="rotate(25 57 250)"/><rect x="320" y="270" width="26" height="30" rx="3" fill="#eee" opacity=".9" transform="rotate(-30 333 285)"/></g>
+  <g class="float" transform="translate(96 330) scale(0.8)">
+  <rect x="-40" y="-30" width="80" height="40" rx="10" fill="#c98d4b"/><rect x="18" y="-30" width="22" height="40" rx="8" fill="#a8733b"/>
+  <rect x="-34" y="8" width="14" height="26" rx="4" fill="#a8733b"/><rect x="-8" y="8" width="14" height="22" rx="4" fill="#c98d4b"/><rect x="18" y="8" width="14" height="26" rx="4" fill="#a8733b"/>
+  <rect x="26" y="-66" width="46" height="44" rx="10" fill="#d99b58"/><rect x="62" y="-48" width="20" height="18" rx="6" fill="#e9b47a"/><circle cx="80" cy="-44" r="5" fill="#222"/>
+  <rect x="24" y="-78" width="14" height="22" rx="4" fill="#7a4e24" transform="rotate(-20 31 -67)"/>
+  <ellipse cx="52" cy="-50" rx="7" ry="8" fill="#fff" stroke="#222" stroke-width="2"/><circle cx="53" cy="-49" r="4" fill="#222"/>
+  <rect x="-54" y="-36" width="18" height="8" rx="4" fill="#a8733b" transform="rotate(-30 -45 -32)"/></g>
+  <rect x="0" y="470" width="400" height="90" fill="#3a3f4b"/>
+  <path d="M0 500 L80 488 L120 506 L190 492 L260 510 L330 494 L400 504" stroke="#ff3b3b" stroke-width="4" fill="none" class="pulse"/>
+  <path d="M60 470 L90 520 M300 470 L280 530" stroke="#ff3b3b" stroke-width="3" class="pulse"/>
+  <g class="char float2" transform="translate(260 520) scale(1.1 1.1)">
+  <ellipse cx="0" cy="2" rx="46" ry="8" fill="#000" opacity=".28"/>
+  <rect x="-30" y="-64" width="28" height="64" rx="5" fill="#2b2f3a"/><rect x="2" y="-64" width="28" height="64" rx="5" fill="#1e2129"/>
+  <rect x="-32" y="-12" width="31" height="13" rx="4" fill="#1b1b22"/><rect x="1" y="-12" width="31" height="13" rx="4" fill="#15151b"/>
+  <rect x="-52" y="-196" width="17" height="64" rx="6" fill="#38b6a6" transform="rotate(20 -44 -128)"/><rect x="-34" y="-128" width="68" height="68" rx="7" fill="#38b6a6"/><rect x="22" y="-128" width="12" height="68" rx="5" fill="#288378"/><rect x="35" y="-196" width="17" height="64" rx="6" fill="#288378" transform="rotate(-20 44 -128)"/>
+  <rect x="-44" y="-214" width="88" height="84" rx="16" fill="#f1c79b"/>
+  <path d="M30 -214 H28 Q44 -214 44 -198 V-146 Q44 -130 28 -130 H30 Z" fill="#c6a37f"/>
+  <path d="M-46 -186 L-46 -214 L-30 -232 L-20 -218 L-6 -238 L6 -220 L20 -236 L28 -218 L44 -228 L46 -186 L36 -196 L22 -190 L8 -198 L-8 -190 L-22 -198 L-34 -190 Z" fill="#22324a"/><path d="M36 -196 L46 -186 L46 -228 L44 -228 L28 -218 Z" fill="#1a2638"/>
+  <g class="eye"><ellipse cx="-17" cy="-172" rx="12.5" ry="17" fill="#fff" stroke="#1d1d24" stroke-width="2.5"/>
+    <circle cx="-16" cy="-170" r="6.5" fill="#56a8ff"/><circle cx="-16" cy="-170" r="3.25" fill="#111"/>
+    <circle cx="-19.5" cy="-174.5" r="2.2" fill="#fff"/></g><g class="eye"><ellipse cx="17" cy="-172" rx="12.5" ry="17" fill="#fff" stroke="#1d1d24" stroke-width="2.5"/>
+    <circle cx="18" cy="-170" r="6.5" fill="#56a8ff"/><circle cx="18" cy="-170" r="3.25" fill="#111"/>
+    <circle cx="14.5" cy="-174.5" r="2.2" fill="#fff"/></g>
+  <line x1="-28" y1="-203" x2="-6" y2="-206" stroke="#2a1a14" stroke-width="5" stroke-linecap="round"/><line x1="6" y1="-206" x2="28" y2="-203" stroke="#2a1a14" stroke-width="5" stroke-linecap="round"/>
+  <ellipse cx="-30" cy="-152" rx="6" ry="3.5" fill="#ff8a8a" opacity=".35"/><ellipse cx="30" cy="-152" rx="6" ry="3.5" fill="#ff8a8a" opacity=".35"/>
+  <rect x="-10" y="-154" width="20" height="16" rx="6" fill="#3a1d12"/>
+</g>
+  <text x="200" y="52" text-anchor="middle" font-family="'Arial Black','Segoe UI Black',Impact,sans-serif" font-size="26" font-weight="900" paint-order="stroke" stroke="#000" stroke-width="6.5" stroke-linejoin="round"><tspan fill="#fff">O</tspan> <tspan fill="#fff">CHÃO</tspan> <tspan fill="#fff">CAIU</tspan> <tspan fill="#fff">PARA</tspan> <tspan fill="#ffd93b">CIMA</tspan></text></svg><div><small>ARQUIVO 002</small><h3>O Mundo Sem Gravidade</h3><p class="rule">O chão não é mais seguro do que o céu.</p><p>Noah está atrasado para a escola quando vê o cachorro flutuando na cozinha.</p></div></article><article class="card reveal" style="--c:#ffd23f"><svg class="art art-003" viewBox="0 0 400 560" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Ilustração do Arquivo 003">
+  <defs><linearGradient id="s003s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#cfd8d2"/><stop offset="1" stop-color="#8d9a92"/></linearGradient></defs>
+  <rect width="400" height="560" fill="url(#s003s)"/>
+  <polygon points="0,0 400,0 260,200 140,200" fill="#e9ede8"/><rect x="140" y="200" width="120" height="120" fill="#6c7a72"/>
+  <g class="flicker"><rect x="170" y="40" width="60" height="10" rx="5" fill="#fffbe0"/><rect x="180" y="120" width="40" height="7" rx="3" fill="#fffbe0"/></g>
+  <polygon points="0,40 32,50 32,440 0,470" fill="#3c6fd1"/><polygon points="35,70 67,80 67,420 35,450" fill="#d64545"/><polygon points="70,100 102,110 102,400 70,430" fill="#3c6fd1"/><polygon points="105,130 137,140 137,380 105,410" fill="#d64545"/>
+  <polygon points="400,40 368,50 368,440 400,470" fill="#d64545"/><polygon points="365,70 333,80 333,420 365,450" fill="#f2b134"/><polygon points="330,100 298,110 298,400 330,430" fill="#d64545"/><polygon points="295,130 263,140 263,380 295,410" fill="#f2b134"/>
+  <polygon points="0,560 400,560 260,320 140,320" fill="#a7a08c"/>
+  <circle cx="200" cy="250" r="34" fill="#fff" stroke="#222" stroke-width="5"/><line x1="200" y1="250" x2="200" y2="224" stroke="#222" stroke-width="4" stroke-linecap="round"/><line x1="200" y1="250" x2="202" y2="231" stroke="#d00" stroke-width="2.5" class="spin"/>
+  <text x="200" y="304" text-anchor="middle" font-family="Consolas,monospace" font-size="16" font-weight="700" fill="#b00">12:01</text>
+  <g class="char bob" transform="translate(130 530) scale(0.95 0.95)">
+  <ellipse cx="0" cy="2" rx="46" ry="8" fill="#000" opacity=".28"/>
+  <rect x="-30" y="-64" width="28" height="64" rx="5" fill="#2b2f3a"/><rect x="2" y="-64" width="28" height="64" rx="5" fill="#1e2129"/>
+  <rect x="-32" y="-12" width="31" height="13" rx="4" fill="#1b1b22"/><rect x="1" y="-12" width="31" height="13" rx="4" fill="#15151b"/>
+  <rect x="-52" y="-126" width="17" height="60" rx="6" fill="#7e57c2"/><rect x="-51" y="-76" width="15" height="14" rx="5" fill="#f1c79b"/><rect x="-34" y="-128" width="68" height="68" rx="7" fill="#7e57c2"/><rect x="22" y="-128" width="12" height="68" rx="5" fill="#5b3f8c"/><rect x="35" y="-126" width="17" height="60" rx="6" fill="#5b3f8c"/><rect x="36" y="-76" width="15" height="14" rx="5" fill="#c6a37f"/>
+  <rect x="-44" y="-214" width="88" height="84" rx="16" fill="#f1c79b"/>
+  <path d="M30 -214 H28 Q44 -214 44 -198 V-146 Q44 -130 28 -130 H30 Z" fill="#c6a37f"/>
+  <rect x="-46" y="-224" width="92" height="32" rx="12" fill="#5a3a22"/><rect x="-46" y="-206" width="14" height="30" rx="5" fill="#5a3a22"/><rect x="32" y="-206" width="14" height="30" rx="5" fill="#442c1a"/><rect x="-34" y="-200" width="22" height="14" rx="5" fill="#5a3a22"/><rect x="-12" y="-200" width="22" height="10" rx="5" fill="#5a3a22"/><rect x="10" y="-200" width="22" height="13" rx="5" fill="#442c1a"/><rect x="-36" y="-222" width="50" height="7" rx="3" fill="#735843" opacity=".45"/>
+  <g class="eye"><ellipse cx="-17" cy="-172" rx="12.5" ry="17" fill="#fff" stroke="#1d1d24" stroke-width="2.5"/>
+    <circle cx="-16" cy="-170" r="6.5" fill="#7bd389"/><circle cx="-16" cy="-170" r="3.25" fill="#111"/>
+    <circle cx="-19.5" cy="-174.5" r="2.2" fill="#fff"/></g><g class="eye"><ellipse cx="17" cy="-172" rx="12.5" ry="17" fill="#fff" stroke="#1d1d24" stroke-width="2.5"/>
+    <circle cx="18" cy="-170" r="6.5" fill="#7bd389"/><circle cx="18" cy="-170" r="3.25" fill="#111"/>
+    <circle cx="14.5" cy="-174.5" r="2.2" fill="#fff"/></g>
+  <line x1="-28" y1="-200" x2="-6" y2="-205" stroke="#2a1a14" stroke-width="5" stroke-linecap="round"/><line x1="6" y1="-205" x2="28" y2="-200" stroke="#2a1a14" stroke-width="5" stroke-linecap="round"/>
+  <ellipse cx="-30" cy="-152" rx="6" ry="3.5" fill="#ff8a8a" opacity=".35"/><ellipse cx="30" cy="-152" rx="6" ry="3.5" fill="#ff8a8a" opacity=".35"/>
+  <ellipse cx="0" cy="-146" rx="7" ry="9" fill="#3a1d12"/><ellipse cx="0" cy="-142" rx="4" ry="3" fill="#c0504d"/>
+</g>
+  <g class="char " transform="translate(280 520) scale(-0.85 0.85)">
+  <ellipse cx="0" cy="2" rx="46" ry="8" fill="#000" opacity=".28"/>
+  <rect x="-30" y="-64" width="28" height="64" rx="5" fill="#2b2f3a"/><rect x="2" y="-64" width="28" height="64" rx="5" fill="#1e2129"/>
+  <rect x="-32" y="-12" width="31" height="13" rx="4" fill="#1b1b22"/><rect x="1" y="-12" width="31" height="13" rx="4" fill="#15151b"/>
+  <rect x="-52" y="-126" width="17" height="60" rx="6" fill="#2e8b57"/><rect x="-51" y="-76" width="15" height="14" rx="5" fill="#f1c79b"/><rect x="-34" y="-128" width="68" height="68" rx="7" fill="#2e8b57"/><rect x="22" y="-128" width="12" height="68" rx="5" fill="#21643f"/><rect x="35" y="-126" width="17" height="60" rx="6" fill="#21643f"/><rect x="36" y="-76" width="15" height="14" rx="5" fill="#c6a37f"/>
+  <rect x="-44" y="-214" width="88" height="84" rx="16" fill="#f1c79b"/>
+  <path d="M30 -214 H28 Q44 -214 44 -198 V-146 Q44 -130 28 -130 H30 Z" fill="#c6a37f"/>
+  <rect x="-50" y="-226" width="100" height="36" rx="14" fill="#8a5a2b"/><rect x="-52" y="-206" width="18" height="58" rx="7" fill="#8a5a2b"/><rect x="34" y="-206" width="18" height="58" rx="7" fill="#684420"/><rect x="-36" y="-200" width="72" height="14" rx="6" fill="#8a5a2b"/>
+  <g class="eye"><ellipse cx="-17" cy="-172" rx="12.5" ry="14" fill="#fff" stroke="#1d1d24" stroke-width="2.5"/>
+    <circle cx="-16" cy="-170" r="8.5" fill="#8b5a2b"/><circle cx="-16" cy="-170" r="4.25" fill="#111"/>
+    <circle cx="-19.5" cy="-174.5" r="3" fill="#fff"/></g><g class="eye"><ellipse cx="17" cy="-172" rx="12.5" ry="14" fill="#fff" stroke="#1d1d24" stroke-width="2.5"/>
+    <circle cx="18" cy="-170" r="8.5" fill="#8b5a2b"/><circle cx="18" cy="-170" r="4.25" fill="#111"/>
+    <circle cx="14.5" cy="-174.5" r="3" fill="#fff"/></g>
+  <line x1="-28" y1="-194" x2="-6" y2="-201" stroke="#2a1a14" stroke-width="5" stroke-linecap="round"/><line x1="6" y1="-201" x2="28" y2="-194" stroke="#2a1a14" stroke-width="5" stroke-linecap="round"/>
+  <ellipse cx="-30" cy="-152" rx="6" ry="3.5" fill="#ff8a8a" opacity=".35"/><ellipse cx="30" cy="-152" rx="6" ry="3.5" fill="#ff8a8a" opacity=".35"/>
+  <path d="M-11 -142 Q0 -152 11 -142" stroke="#3a1d12" stroke-width="4" fill="none" stroke-linecap="round"/>
+</g>
+  <text x="200" y="52" text-anchor="middle" font-family="'Arial Black','Segoe UI Black',Impact,sans-serif" font-size="28" font-weight="900" paint-order="stroke" stroke="#000" stroke-width="7" stroke-linejoin="round"><tspan fill="#fff">A</tspan> <tspan fill="#fff">AULA</tspan> <tspan fill="#ffd93b">NUNCA</tspan> <tspan fill="#fff">ACABA</tspan></text></svg><div><small>ARQUIVO 003</small><h3>A Escola Que Nunca Termina</h3><p class="rule">O dia sempre acaba às 12h01. E ninguém sai.</p><p>É o primeiro dia de Lucas numa escola nova. Ele se repete.</p></div></article><article class="card reveal" style="--c:#ff4d6d"><svg class="art art-004" viewBox="0 0 400 560" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Ilustração do Arquivo 004">
+  <defs><linearGradient id="s004s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#070b16"/><stop offset="1" stop-color="#1c2b48"/></linearGradient></defs>
+  <rect width="400" height="560" fill="url(#s004s)"/>
+  <g class="rain" stroke="#9fc4ff" stroke-width="1.5" opacity=".5"><line x1="0" y1="0" x2="-6" y2="22"/><line x1="41" y1="67" x2="35" y2="89"/><line x1="82" y1="134" x2="76" y2="156"/><line x1="123" y1="201" x2="117" y2="223"/><line x1="164" y1="268" x2="158" y2="290"/><line x1="205" y1="335" x2="199" y2="357"/><line x1="246" y1="402" x2="240" y2="424"/><line x1="287" y1="469" x2="281" y2="491"/><line x1="328" y1="16" x2="322" y2="38"/><line x1="369" y1="83" x2="363" y2="105"/><line x1="10" y1="150" x2="4" y2="172"/><line x1="51" y1="217" x2="45" y2="239"/><line x1="92" y1="284" x2="86" y2="306"/><line x1="133" y1="351" x2="127" y2="373"/><line x1="174" y1="418" x2="168" y2="440"/><line x1="215" y1="485" x2="209" y2="507"/><line x1="256" y1="32" x2="250" y2="54"/><line x1="297" y1="99" x2="291" y2="121"/><line x1="338" y1="166" x2="332" y2="188"/><line x1="379" y1="233" x2="373" y2="255"/><line x1="20" y1="300" x2="14" y2="322"/><line x1="61" y1="367" x2="55" y2="389"/><line x1="102" y1="434" x2="96" y2="456"/><line x1="143" y1="501" x2="137" y2="523"/><line x1="184" y1="48" x2="178" y2="70"/><line x1="225" y1="115" x2="219" y2="137"/><line x1="266" y1="182" x2="260" y2="204"/><line x1="307" y1="249" x2="301" y2="271"/><line x1="348" y1="316" x2="342" y2="338"/><line x1="389" y1="383" x2="383" y2="405"/><line x1="30" y1="450" x2="24" y2="472"/><line x1="71" y1="517" x2="65" y2="539"/><line x1="112" y1="64" x2="106" y2="86"/><line x1="153" y1="131" x2="147" y2="153"/><line x1="194" y1="198" x2="188" y2="220"/><line x1="235" y1="265" x2="229" y2="287"/><line x1="276" y1="332" x2="270" y2="354"/><line x1="317" y1="399" x2="311" y2="421"/><line x1="358" y1="466" x2="352" y2="488"/><line x1="399" y1="13" x2="393" y2="35"/><line x1="40" y1="80" x2="34" y2="102"/><line x1="81" y1="147" x2="75" y2="169"/><line x1="122" y1="214" x2="116" y2="236"/><line x1="163" y1="281" x2="157" y2="303"/><line x1="204" y1="348" x2="198" y2="370"/><line x1="245" y1="415" x2="239" y2="437"/><line x1="286" y1="482" x2="280" y2="504"/><line x1="327" y1="29" x2="321" y2="51"/><line x1="368" y1="96" x2="362" y2="118"/><line x1="9" y1="163" x2="3" y2="185"/></g>
+  <rect x="40" y="150" width="140" height="260" fill="#121a2e"/><rect x="230" y="110" width="150" height="300" fill="#0f1626"/>
+  <rect x="250" y="140" width="110" height="46" rx="6" fill="#120000" stroke="#ff3b5c" stroke-width="3"/>
+  <text x="305" y="174" text-anchor="middle" font-family="Consolas,monospace" font-size="28" font-weight="700" fill="#ff3b5c" class="pulse">21:42</text>
+  <circle cx="110" cy="230" r="44" fill="#f4f0e6" stroke="#333" stroke-width="5"/><line x1="110" y1="230" x2="110" y2="198" stroke="#222" stroke-width="5" stroke-linecap="round" class="spinback"/><line x1="110" y1="230" x2="132" y2="230" stroke="#222" stroke-width="4" stroke-linecap="round"/>
+  <rect x="0" y="420" width="400" height="140" fill="#20283a"/><g fill="#e8e8e8"><rect x="20" y="470" width="40" height="8"/><rect x="90" y="470" width="40" height="8"/><rect x="160" y="470" width="40" height="8"/><rect x="230" y="470" width="40" height="8"/><rect x="300" y="470" width="40" height="8"/><rect x="370" y="470" width="40" height="8"/></g>
+  <g stroke="#e9e9e9" stroke-width="5" fill="none"><circle cx="300" cy="515" r="24"/><circle cx="370" cy="515" r="24"/><path d="M300 515 L330 480 L370 515 M330 480 L322 470"/></g>
+  <g class="char bob" transform="translate(150 530) scale(1.1 1.1)">
+  <ellipse cx="0" cy="2" rx="46" ry="8" fill="#000" opacity=".28"/>
+  <rect x="-30" y="-64" width="28" height="64" rx="5" fill="#2b2f3a"/><rect x="2" y="-64" width="28" height="64" rx="5" fill="#1e2129"/>
+  <rect x="-32" y="-12" width="31" height="13" rx="4" fill="#1b1b22"/><rect x="1" y="-12" width="31" height="13" rx="4" fill="#15151b"/>
+  <rect x="-52" y="-126" width="17" height="60" rx="6" fill="#d94f3d"/><rect x="-51" y="-76" width="15" height="14" rx="5" fill="#f1c79b"/><rect x="-34" y="-128" width="68" height="68" rx="7" fill="#d94f3d"/><rect x="22" y="-128" width="12" height="68" rx="5" fill="#9c392c"/><rect x="35" y="-126" width="17" height="60" rx="6" fill="#9c392c"/><rect x="36" y="-76" width="15" height="14" rx="5" fill="#c6a37f"/>
+  <rect x="-44" y="-214" width="88" height="84" rx="16" fill="#f1c79b"/>
+  <path d="M30 -214 H28 Q44 -214 44 -198 V-146 Q44 -130 28 -130 H30 Z" fill="#c6a37f"/>
+  <rect x="-46" y="-228" width="92" height="32" rx="12" fill="#1f1a18"/><rect x="-46" y="-204" width="104" height="10" rx="5" fill="#171412"/><circle cx="0" cy="-228" r="5" fill="#413c3b"/>
+  <g class="eye"><ellipse cx="-17" cy="-172" rx="12.5" ry="14" fill="#fff" stroke="#1d1d24" stroke-width="2.5"/>
+    <circle cx="-16" cy="-170" r="8.5" fill="#4fc3f7"/><circle cx="-16" cy="-170" r="4.25" fill="#111"/>
+    <circle cx="-19.5" cy="-174.5" r="3" fill="#fff"/></g><g class="eye"><ellipse cx="17" cy="-172" rx="12.5" ry="14" fill="#fff" stroke="#1d1d24" stroke-width="2.5"/>
+    <circle cx="18" cy="-170" r="8.5" fill="#4fc3f7"/><circle cx="18" cy="-170" r="4.25" fill="#111"/>
+    <circle cx="14.5" cy="-174.5" r="3" fill="#fff"/></g>
+  <line x1="-28" y1="-199" x2="-6" y2="-195" stroke="#2a1a14" stroke-width="5" stroke-linecap="round"/><line x1="6" y1="-195" x2="28" y2="-199" stroke="#2a1a14" stroke-width="5" stroke-linecap="round"/>
+  <ellipse cx="-30" cy="-152" rx="6" ry="3.5" fill="#ff8a8a" opacity=".35"/><ellipse cx="30" cy="-152" rx="6" ry="3.5" fill="#ff8a8a" opacity=".35"/>
+  <path d="M-10 -146 L10 -146" stroke="#3a1d12" stroke-width="4.5" stroke-linecap="round"/>
+</g>
+  <text x="200" y="60" text-anchor="middle" font-family="'Arial Black','Segoe UI Black',Impact,sans-serif" font-size="30" font-weight="900" paint-order="stroke" stroke="#000" stroke-width="7.5" stroke-linejoin="round"><tspan fill="#fff">60</tspan> <tspan fill="#ffd93b">SEGUNDOS</tspan></text><text x="200" y="96" text-anchor="middle" font-family="'Arial Black','Segoe UI Black',Impact,sans-serif" font-size="30" font-weight="900" paint-order="stroke" stroke="#000" stroke-width="7.5" stroke-linejoin="round"><tspan fill="#fff">PARA</tspan> <tspan fill="#ffd93b">TRÁS</tspan></text></svg><div><small>ARQUIVO 004</small><h3>O Último Minuto</h3><p class="rule">Dá para voltar 60 segundos. O tempo cobra.</p><p>Daniel sempre chega atrasado. Até a noite em que perde a irmã.</p></div></article><article class="card reveal" style="--c:#ffb347"><svg class="art art-005" viewBox="0 0 400 560" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Ilustração do Arquivo 005">
+  <defs><linearGradient id="s005s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a2414"/><stop offset="1" stop-color="#a1683a"/></linearGradient></defs>
+  <rect width="400" height="560" fill="url(#s005s)"/>
+  <g fill="#5b3a22"><rect x="0" y="120" width="100" height="440"/><rect x="90" y="150" width="100" height="440"/><rect x="300" y="180" width="100" height="440"/></g>
+  <rect x="190" y="160" width="110" height="260" fill="#7a4d2c"/><rect x="200" y="190" width="90" height="230" fill="#4a2b17"/>
+  <rect x="210" y="200" width="70" height="210" fill="#2a170c" class="pulse"/><text x="245" y="250" text-anchor="middle" font-family="Georgia,serif" font-size="14" fill="#ffcf8a">QUARTO 17</text>
+  <g transform="rotate(-8 90 220)"><rect x="20" y="180" width="150" height="70" rx="4" fill="#c9b79c" stroke="#5a4636" stroke-width="4"/><text x="95" y="208" text-anchor="middle" font-family="'Arial Black',Impact,sans-serif" font-size="15" fill="#b3261e">NÃO ACREDITE</text><text x="95" y="232" text-anchor="middle" font-family="'Arial Black',Impact,sans-serif" font-size="15" fill="#b3261e">EM NINGUÉM</text><rect x="88" y="250" width="12" height="200" fill="#5a4636"/></g>
+  <rect x="0" y="470" width="400" height="90" fill="#4a3020"/>
+  <g class="char bob" transform="translate(140 530) scale(1.08 1.08)">
+  <ellipse cx="0" cy="2" rx="46" ry="8" fill="#000" opacity=".28"/>
+  <rect x="-30" y="-64" width="28" height="64" rx="5" fill="#2b2f3a"/><rect x="2" y="-64" width="28" height="64" rx="5" fill="#1e2129"/>
+  <rect x="-32" y="-12" width="31" height="13" rx="4" fill="#1b1b22"/><rect x="1" y="-12" width="31" height="13" rx="4" fill="#15151b"/>
+  <rect x="-52" y="-126" width="17" height="60" rx="6" fill="#3c6e71"/><rect x="-51" y="-76" width="15" height="14" rx="5" fill="#f1c79b"/><rect x="-34" y="-128" width="68" height="68" rx="7" fill="#3c6e71"/><rect x="22" y="-128" width="12" height="68" rx="5" fill="#2b4f51"/><rect x="35" y="-126" width="17" height="60" rx="6" fill="#2b4f51"/><rect x="36" y="-76" width="15" height="14" rx="5" fill="#c6a37f"/>
+  <rect x="-44" y="-214" width="88" height="84" rx="16" fill="#f1c79b"/>
+  <path d="M30 -214 H28 Q44 -214 44 -198 V-146 Q44 -130 28 -130 H30 Z" fill="#c6a37f"/>
+  <rect x="-48" y="-224" width="96" height="34" rx="12" fill="#2c1810"/><rect x="-50" y="-206" width="16" height="82" rx="6" fill="#2c1810"/><rect x="34" y="-206" width="16" height="82" rx="6" fill="#21120c"/><rect x="-34" y="-198" width="30" height="14" rx="5" fill="#2c1810"/><rect x="2" y="-198" width="26" height="10" rx="5" fill="#2c1810"/><rect x="-40" y="-222" width="60" height="8" rx="4" fill="#4c3b34" opacity=".5"/>
+  <g class="eye"><ellipse cx="-17" cy="-172" rx="12.5" ry="14" fill="#fff" stroke="#1d1d24" stroke-width="2.5"/>
+    <circle cx="-16" cy="-170" r="8.5" fill="#a7d8de"/><circle cx="-16" cy="-170" r="4.25" fill="#111"/>
+    <circle cx="-19.5" cy="-174.5" r="3" fill="#fff"/></g><g class="eye"><ellipse cx="17" cy="-172" rx="12.5" ry="14" fill="#fff" stroke="#1d1d24" stroke-width="2.5"/>
+    <circle cx="18" cy="-170" r="8.5" fill="#a7d8de"/><circle cx="18" cy="-170" r="4.25" fill="#111"/>
+    <circle cx="14.5" cy="-174.5" r="3" fill="#fff"/></g>
+  <line x1="-28" y1="-194" x2="-6" y2="-201" stroke="#2a1a14" stroke-width="5" stroke-linecap="round"/><line x1="6" y1="-201" x2="28" y2="-194" stroke="#2a1a14" stroke-width="5" stroke-linecap="round"/>
+  <ellipse cx="-30" cy="-152" rx="6" ry="3.5" fill="#ff8a8a" opacity=".35"/><ellipse cx="30" cy="-152" rx="6" ry="3.5" fill="#ff8a8a" opacity=".35"/>
+  <path d="M-11 -142 Q0 -152 11 -142" stroke="#3a1d12" stroke-width="4" fill="none" stroke-linecap="round"/>
+</g>
+  <g class="ghost"><g class="char " transform="translate(320 520) scale(-0.9 0.9)">
+  <ellipse cx="0" cy="2" rx="46" ry="8" fill="#000" opacity=".28"/>
+  <rect x="-30" y="-64" width="28" height="64" rx="5" fill="#2b2f3a"/><rect x="2" y="-64" width="28" height="64" rx="5" fill="#1e2129"/>
+  <rect x="-32" y="-12" width="31" height="13" rx="4" fill="#1b1b22"/><rect x="1" y="-12" width="31" height="13" rx="4" fill="#15151b"/>
+  <rect x="-52" y="-126" width="17" height="60" rx="6" fill="#7b5a3a"/><rect x="-51" y="-76" width="15" height="14" rx="5" fill="#f1c79b"/><rect x="-34" y="-128" width="68" height="68" rx="7" fill="#7b5a3a"/><rect x="22" y="-128" width="12" height="68" rx="5" fill="#59412a"/><rect x="35" y="-126" width="17" height="60" rx="6" fill="#59412a"/><rect x="36" y="-76" width="15" height="14" rx="5" fill="#c6a37f"/>
+  <rect x="-44" y="-214" width="88" height="84" rx="16" fill="#f1c79b"/>
+  <path d="M30 -214 H28 Q44 -214 44 -198 V-146 Q44 -130 28 -130 H30 Z" fill="#c6a37f"/>
+  <rect x="-46" y="-224" width="92" height="32" rx="12" fill="#6b4a30"/><rect x="-46" y="-206" width="14" height="30" rx="5" fill="#6b4a30"/><rect x="32" y="-206" width="14" height="30" rx="5" fill="#503824"/><rect x="-34" y="-200" width="22" height="14" rx="5" fill="#6b4a30"/><rect x="-12" y="-200" width="22" height="10" rx="5" fill="#6b4a30"/><rect x="10" y="-200" width="22" height="13" rx="5" fill="#503824"/><rect x="-36" y="-222" width="50" height="7" rx="3" fill="#81654f" opacity=".45"/>
+  <g class="eye"><ellipse cx="-17" cy="-172" rx="12.5" ry="14" fill="#fff" stroke="#1d1d24" stroke-width="2.5"/>
+    <circle cx="-16" cy="-170" r="8.5" fill="#222"/><circle cx="-16" cy="-170" r="4.25" fill="#111"/>
+    <circle cx="-19.5" cy="-174.5" r="3" fill="#fff"/></g><g class="eye"><ellipse cx="17" cy="-172" rx="12.5" ry="14" fill="#fff" stroke="#1d1d24" stroke-width="2.5"/>
+    <circle cx="18" cy="-170" r="8.5" fill="#222"/><circle cx="18" cy="-170" r="4.25" fill="#111"/>
+    <circle cx="14.5" cy="-174.5" r="3" fill="#fff"/></g>
+  <line x1="-28" y1="-194" x2="-6" y2="-194" stroke="#2a1a14" stroke-width="5" stroke-linecap="round"/><line x1="6" y1="-194" x2="28" y2="-194" stroke="#2a1a14" stroke-width="5" stroke-linecap="round"/>
+  <ellipse cx="-30" cy="-152" rx="6" ry="3.5" fill="#ff8a8a" opacity=".35"/><ellipse cx="30" cy="-152" rx="6" ry="3.5" fill="#ff8a8a" opacity=".35"/>
+  <path d="M-9 -146 L9 -146" stroke="#3a1d12" stroke-width="4" stroke-linecap="round"/>
+</g></g>
+  <text x="200" y="60" text-anchor="middle" font-family="'Arial Black','Segoe UI Black',Impact,sans-serif" font-size="30" font-weight="900" paint-order="stroke" stroke="#000" stroke-width="7.5" stroke-linejoin="round"><tspan fill="#fff">TODA</tspan> <tspan fill="#ffd93b">MENTIRA</tspan></text><text x="200" y="96" text-anchor="middle" font-family="'Arial Black','Segoe UI Black',Impact,sans-serif" font-size="30" font-weight="900" paint-order="stroke" stroke="#000" stroke-width="7.5" stroke-linejoin="round"><tspan fill="#fff">VIRA</tspan> <tspan fill="#ffd93b">VERDADE</tspan></text></svg><div><small>ARQUIVO 005</small><h3>A Cidade das Mentiras</h3><p class="rule">Toda mentira vira realidade.</p><p>Na entrada de Miragem, uma placa avisa Helena: não acredite em ninguém.</p></div></article><article class="card reveal" style="--c:#4ff0e0"><svg class="art art-006" viewBox="0 0 400 560" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Ilustração do Arquivo 006">
+  <defs><linearGradient id="s006s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#012035"/><stop offset=".55" stop-color="#0b5c80"/><stop offset="1" stop-color="#ffd59a"/></linearGradient></defs>
+  <rect width="400" height="560" fill="url(#s006s)"/>
+  <g class="wave" fill="none" stroke="#7fe8ff" stroke-width="3" opacity=".5"><path d="M0 250 Q50 238 100 250 T200 250 T300 250 T400 250"/><path d="M0 262 Q50 274 100 262 T200 262 T300 262 T400 262" opacity=".5"/></g>
+  <g class="swim"><path d="M40 120 Q120 70 220 110 Q250 122 270 100 L262 130 L284 140 Q250 140 220 132 Q120 160 40 120 Z" fill="#04121f" opacity=".85"/><circle cx="80" cy="115" r="3" fill="#7fe8ff"/></g>
+  <g fill="#0a2a40" opacity=".7"><rect x="30" y="0" width="30" height="70"/><rect x="70" y="0" width="36" height="88"/><rect x="260" y="0" width="42" height="106"/><rect x="320" y="0" width="48" height="124"/></g>
+  <g fill="#c5f6ff" opacity=".6" class="bubbles"><circle cx="60" cy="40" r="3"/><circle cx="140" cy="70" r="4"/><circle cx="210" cy="100" r="5"/><circle cx="300" cy="130" r="3"/><circle cx="350" cy="160" r="4"/></g>
+  <polygon points="300,470 316,290 344,290 360,470" fill="#f2f2f2"/><rect x="316" y="330" width="28" height="16" fill="#d94040"/><rect x="314" y="400" width="32" height="16" fill="#d94040"/><rect x="312" y="270" width="36" height="22" fill="#2b2b2b"/><polygon points="330,290 260,250 260,330" fill="#fff4b0" opacity=".35" class="pulse"/>
+  <rect x="0" y="470" width="400" height="90" fill="#c99a62"/>
+  <g class="char bob" transform="translate(150 530) scale(1.1 1.1)">
+  <ellipse cx="0" cy="2" rx="46" ry="8" fill="#000" opacity=".28"/>
+  <rect x="-30" y="-64" width="28" height="64" rx="5" fill="#2b2f3a"/><rect x="2" y="-64" width="28" height="64" rx="5" fill="#1e2129"/>
+  <rect x="-32" y="-12" width="31" height="13" rx="4" fill="#1b1b22"/><rect x="1" y="-12" width="31" height="13" rx="4" fill="#15151b"/>
+  <rect x="-52" y="-126" width="17" height="60" rx="6" fill="#f0a202"/><rect x="-51" y="-76" width="15" height="14" rx="5" fill="#f1c79b"/><rect x="-34" y="-128" width="68" height="68" rx="7" fill="#f0a202"/><rect x="22" y="-128" width="12" height="68" rx="5" fill="#ad7501"/><rect x="35" y="-126" width="17" height="60" rx="6" fill="#ad7501"/><rect x="36" y="-76" width="15" height="14" rx="5" fill="#c6a37f"/>
+  <rect x="-44" y="-214" width="88" height="84" rx="16" fill="#f1c79b"/>
+  <path d="M30 -214 H28 Q44 -214 44 -198 V-146 Q44 -130 28 -130 H30 Z" fill="#c6a37f"/>
+  <rect x="-46" y="-224" width="92" height="32" rx="12" fill="#2a2a2a"/><rect x="-46" y="-206" width="14" height="30" rx="5" fill="#2a2a2a"/><rect x="32" y="-206" width="14" height="30" rx="5" fill="#202020"/><rect x="-34" y="-200" width="22" height="14" rx="5" fill="#2a2a2a"/><rect x="-12" y="-200" width="22" height="10" rx="5" fill="#2a2a2a"/><rect x="10" y="-200" width="22" height="13" rx="5" fill="#202020"/><rect x="-36" y="-222" width="50" height="7" rx="3" fill="#4a4a4a" opacity=".45"/>
+  <g class="eye"><ellipse cx="-17" cy="-172" rx="12.5" ry="17" fill="#fff" stroke="#1d1d24" stroke-width="2.5"/>
+    <circle cx="-16" cy="-170" r="6.5" fill="#3bc8e7"/><circle cx="-16" cy="-170" r="3.25" fill="#111"/>
+    <circle cx="-19.5" cy="-174.5" r="2.2" fill="#fff"/></g><g class="eye"><ellipse cx="17" cy="-172" rx="12.5" ry="17" fill="#fff" stroke="#1d1d24" stroke-width="2.5"/>
+    <circle cx="18" cy="-170" r="6.5" fill="#3bc8e7"/><circle cx="18" cy="-170" r="3.25" fill="#111"/>
+    <circle cx="14.5" cy="-174.5" r="2.2" fill="#fff"/></g>
+  <line x1="-28" y1="-203" x2="-6" y2="-206" stroke="#2a1a14" stroke-width="5" stroke-linecap="round"/><line x1="6" y1="-206" x2="28" y2="-203" stroke="#2a1a14" stroke-width="5" stroke-linecap="round"/>
+  <ellipse cx="-30" cy="-152" rx="6" ry="3.5" fill="#ff8a8a" opacity=".35"/><ellipse cx="30" cy="-152" rx="6" ry="3.5" fill="#ff8a8a" opacity=".35"/>
+  <rect x="-10" y="-154" width="20" height="16" rx="6" fill="#3a1d12"/>
+</g>
+  <text x="200" y="214" text-anchor="middle" font-family="'Arial Black','Segoe UI Black',Impact,sans-serif" font-size="27" font-weight="900" paint-order="stroke" stroke="#000" stroke-width="6.75" stroke-linejoin="round"><tspan fill="#fff">O</tspan> <tspan fill="#fff">CÉU</tspan> <tspan fill="#fff">É</tspan> <tspan fill="#fff">UM</tspan> <tspan fill="#ffd93b">OCEANO</tspan></text></svg><div><small>ARQUIVO 006</small><h3>O Oceano Acima de Nós</h3><p class="rule">O céu não é espaço. É um oceano.</p><p>Em Nereida, ninguém olha para cima depois das seis da tarde.</p></div></article><article class="card reveal" style="--c:#ffd54a"><svg class="art art-007" viewBox="0 0 400 560" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Ilustração do Arquivo 007">
+  <defs><linearGradient id="s007s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#121822"/><stop offset="1" stop-color="#3b2a1f"/></linearGradient></defs>
+  <rect width="400" height="560" fill="url(#s007s)"/><circle cx="196.2" cy="78.5" r="0.6" fill="#fff" opacity="0.37" class="twinkle"/><circle cx="177.3" cy="70.9" r="0.5" fill="#fff" opacity="0.82" class=""/><circle cx="235.8" cy="57.5" r="0.9" fill="#fff" opacity="0.75" class=""/><circle cx="263.0" cy="10.7" r="1.2" fill="#fff" opacity="0.36" class="twinkle"/><circle cx="268.8" cy="22.1" r="1.3" fill="#fff" opacity="0.54" class=""/><circle cx="70.5" cy="7.0" r="1.9" fill="#fff" opacity="0.88" class=""/><circle cx="48.3" cy="62.2" r="1.9" fill="#fff" opacity="0.33" class="twinkle"/><circle cx="167.7" cy="77.0" r="1.5" fill="#fff" opacity="0.40" class=""/><circle cx="68.2" cy="138.0" r="1.1" fill="#fff" opacity="0.36" class=""/><circle cx="218.8" cy="46.3" r="0.6" fill="#fff" opacity="0.74" class="twinkle"/><circle cx="140.7" cy="49.0" r="0.5" fill="#fff" opacity="0.85" class=""/><circle cx="95.5" cy="123.8" r="1.2" fill="#fff" opacity="0.37" class=""/><circle cx="241.2" cy="56.2" r="1.6" fill="#fff" opacity="0.66" class="twinkle"/><circle cx="54.4" cy="31.3" r="1.1" fill="#fff" opacity="0.26" class=""/><circle cx="19.1" cy="57.7" r="1.5" fill="#fff" opacity="0.65" class=""/><circle cx="382.1" cy="45.5" r="1.1" fill="#fff" opacity="0.55" class="twinkle"/><circle cx="175.5" cy="117.4" r="1.1" fill="#fff" opacity="0.51" class=""/><circle cx="105.6" cy="33.1" r="1.6" fill="#fff" opacity="0.29" class=""/><circle cx="108.1" cy="107.3" r="1.8" fill="#fff" opacity="0.88" class="twinkle"/><circle cx="370.7" cy="120.5" r="1.6" fill="#fff" opacity="0.65" class=""/><circle cx="221.8" cy="3.4" r="0.9" fill="#fff" opacity="0.45" class=""/><circle cx="86.1" cy="55.1" r="1.5" fill="#fff" opacity="0.72" class="twinkle"/><circle cx="106.7" cy="133.9" r="0.4" fill="#fff" opacity="0.45" class=""/><circle cx="234.3" cy="61.8" r="0.5" fill="#fff" opacity="0.89" class=""/><circle cx="182.5" cy="122.1" r="1.3" fill="#fff" opacity="0.53" class="twinkle"/><circle cx="50.0" cy="111.0" r="1.8" fill="#fff" opacity="0.39" class=""/><circle cx="9.8" cy="21.6" r="1.5" fill="#fff" opacity="0.69" class=""/><circle cx="264.1" cy="121.7" r="0.8" fill="#fff" opacity="0.78" class="twinkle"/><circle cx="67.5" cy="5.2" r="0.5" fill="#fff" opacity="0.21" class=""/><circle cx="214.8" cy="116.3" r="1.7" fill="#fff" opacity="0.30" class=""/>
+  <polygon points="70,190 200,100 330,190" fill="#3a2a22"/><rect x="80" y="190" width="240" height="240" fill="#d8d0c0"/><rect x="290" y="190" width="30" height="240" fill="#b7ad9b"/>
+  <rect x="110" y="220" width="50" height="60" fill="#2a2420"/><rect x="240" y="220" width="50" height="60" fill="#ffd54a" class="flicker"/>
+  <g class="char " transform="translate(265 282) scale(0.28 0.28)">
+  <ellipse cx="0" cy="2" rx="46" ry="8" fill="#000" opacity=".28"/>
+  <rect x="-30" y="-64" width="28" height="64" rx="5" fill="#2b2f3a"/><rect x="2" y="-64" width="28" height="64" rx="5" fill="#1e2129"/>
+  <rect x="-32" y="-12" width="31" height="13" rx="4" fill="#1b1b22"/><rect x="1" y="-12" width="31" height="13" rx="4" fill="#15151b"/>
+  <rect x="-52" y="-126" width="17" height="60" rx="6" fill="#ffd54a"/><rect x="-51" y="-76" width="15" height="14" rx="5" fill="#f1c79b"/><path d="M-34 -128 L34 -128 L44 -44 L-44 -44 Z" fill="#ffd54a"/><path d="M24 -128 L34 -128 L44 -44 L30 -44 Z" fill="#b89935"/><rect x="35" y="-126" width="17" height="60" rx="6" fill="#b89935"/><rect x="36" y="-76" width="15" height="14" rx="5" fill="#c6a37f"/>
+  <rect x="-44" y="-214" width="88" height="84" rx="16" fill="#f1c79b"/>
+  <path d="M30 -214 H28 Q44 -214 44 -198 V-146 Q44 -130 28 -130 H30 Z" fill="#c6a37f"/>
+  <rect x="-50" y="-226" width="100" height="36" rx="14" fill="#4a2c1a"/><rect x="-52" y="-206" width="18" height="58" rx="7" fill="#4a2c1a"/><rect x="34" y="-206" width="18" height="58" rx="7" fill="#382114"/><rect x="-36" y="-200" width="72" height="14" rx="6" fill="#4a2c1a"/>
+  <g class="eye"><ellipse cx="-17" cy="-172" rx="12.5" ry="14" fill="#fff" stroke="#1d1d24" stroke-width="2.5"/>
+    <circle cx="-16" cy="-170" r="8.5" fill="#3a6"/><circle cx="-16" cy="-170" r="4.25" fill="#111"/>
+    <circle cx="-19.5" cy="-174.5" r="3" fill="#fff"/></g><g class="eye"><ellipse cx="17" cy="-172" rx="12.5" ry="14" fill="#fff" stroke="#1d1d24" stroke-width="2.5"/>
+    <circle cx="18" cy="-170" r="8.5" fill="#3a6"/><circle cx="18" cy="-170" r="4.25" fill="#111"/>
+    <circle cx="14.5" cy="-174.5" r="3" fill="#fff"/></g>
+  <line x1="-28" y1="-194" x2="-6" y2="-194" stroke="#2a1a14" stroke-width="5" stroke-linecap="round"/><line x1="6" y1="-194" x2="28" y2="-194" stroke="#2a1a14" stroke-width="5" stroke-linecap="round"/>
+  <ellipse cx="-30" cy="-152" rx="6" ry="3.5" fill="#ff8a8a" opacity=".35"/><ellipse cx="30" cy="-152" rx="6" ry="3.5" fill="#ff8a8a" opacity=".35"/>
+  <path d="M-9 -146 L9 -146" stroke="#3a1d12" stroke-width="4" stroke-linecap="round"/>
+</g>
+  <rect x="110" y="310" width="50" height="60" fill="#2a2420"/><rect x="175" y="330" width="50" height="100" fill="#5a3b26"/><circle cx="215" cy="382" r="4" fill="#e0b050"/>
+  <text x="200" y="215" text-anchor="middle" font-family="Georgia,serif" font-size="13" fill="#5a3b26">17</text>
+  <rect x="0" y="430" width="400" height="130" fill="#26301f"/>
+  <g class="char bob" transform="translate(130 530) scale(1 1)">
+  <ellipse cx="0" cy="2" rx="46" ry="8" fill="#000" opacity=".28"/>
+  <rect x="-30" y="-64" width="28" height="64" rx="5" fill="#2b2f3a"/><rect x="2" y="-64" width="28" height="64" rx="5" fill="#1e2129"/>
+  <rect x="-32" y="-12" width="31" height="13" rx="4" fill="#1b1b22"/><rect x="1" y="-12" width="31" height="13" rx="4" fill="#15151b"/>
+  <rect x="-52" y="-126" width="17" height="60" rx="6" fill="#8e44ad"/><rect x="-51" y="-76" width="15" height="14" rx="5" fill="#f1c79b"/><rect x="-34" y="-128" width="68" height="68" rx="7" fill="#8e44ad"/><rect x="22" y="-128" width="12" height="68" rx="5" fill="#66317d"/><rect x="35" y="-126" width="17" height="60" rx="6" fill="#66317d"/><rect x="36" y="-76" width="15" height="14" rx="5" fill="#c6a37f"/>
+  <rect x="-44" y="-214" width="88" height="84" rx="16" fill="#f1c79b"/>
+  <path d="M30 -214 H28 Q44 -214 44 -198 V-146 Q44 -130 28 -130 H30 Z" fill="#c6a37f"/>
+  <rect x="-48" y="-224" width="96" height="34" rx="12" fill="#5b3a1e"/><rect x="-50" y="-206" width="16" height="82" rx="6" fill="#5b3a1e"/><rect x="34" y="-206" width="16" height="82" rx="6" fill="#442c17"/><rect x="-34" y="-198" width="30" height="14" rx="5" fill="#5b3a1e"/><rect x="2" y="-198" width="26" height="10" rx="5" fill="#5b3a1e"/><rect x="-40" y="-222" width="60" height="8" rx="4" fill="#745840" opacity=".5"/>
+  <g class="eye"><ellipse cx="-17" cy="-172" rx="12.5" ry="14" fill="#fff" stroke="#1d1d24" stroke-width="2.5"/>
+    <circle cx="-16" cy="-170" r="8.5" fill="#58a6ff"/><circle cx="-16" cy="-170" r="4.25" fill="#111"/>
+    <circle cx="-19.5" cy="-174.5" r="3" fill="#fff"/></g><g class="eye"><ellipse cx="17" cy="-172" rx="12.5" ry="14" fill="#fff" stroke="#1d1d24" stroke-width="2.5"/>
+    <circle cx="18" cy="-170" r="8.5" fill="#58a6ff"/><circle cx="18" cy="-170" r="4.25" fill="#111"/>
+    <circle cx="14.5" cy="-174.5" r="3" fill="#fff"/></g>
+  <line x1="-28" y1="-194" x2="-6" y2="-201" stroke="#2a1a14" stroke-width="5" stroke-linecap="round"/><line x1="6" y1="-201" x2="28" y2="-194" stroke="#2a1a14" stroke-width="5" stroke-linecap="round"/>
+  <ellipse cx="-30" cy="-152" rx="6" ry="3.5" fill="#ff8a8a" opacity=".35"/><ellipse cx="30" cy="-152" rx="6" ry="3.5" fill="#ff8a8a" opacity=".35"/>
+  <path d="M-11 -142 Q0 -152 11 -142" stroke="#3a1d12" stroke-width="4" fill="none" stroke-linecap="round"/>
+</g>
+  <g class="char " transform="translate(300 535) scale(-0.82 0.82)">
+  <ellipse cx="0" cy="2" rx="46" ry="8" fill="#000" opacity=".28"/>
+  <rect x="-30" y="-64" width="28" height="64" rx="5" fill="#2b2f3a"/><rect x="2" y="-64" width="28" height="64" rx="5" fill="#1e2129"/>
+  <rect x="-32" y="-12" width="31" height="13" rx="4" fill="#1b1b22"/><rect x="1" y="-12" width="31" height="13" rx="4" fill="#15151b"/>
+  <rect x="-52" y="-126" width="17" height="60" rx="6" fill="#2f80ed"/><rect x="-51" y="-76" width="15" height="14" rx="5" fill="#f1c79b"/><rect x="-34" y="-128" width="68" height="68" rx="7" fill="#2f80ed"/><rect x="22" y="-128" width="12" height="68" rx="5" fill="#225cab"/><rect x="35" y="-126" width="17" height="60" rx="6" fill="#225cab"/><rect x="36" y="-76" width="15" height="14" rx="5" fill="#c6a37f"/>
+  <rect x="-44" y="-214" width="88" height="84" rx="16" fill="#f1c79b"/>
+  <path d="M30 -214 H28 Q44 -214 44 -198 V-146 Q44 -130 28 -130 H30 Z" fill="#c6a37f"/>
+  <path d="M-46 -186 L-46 -214 L-30 -232 L-20 -218 L-6 -238 L6 -220 L20 -236 L28 -218 L44 -228 L46 -186 L36 -196 L22 -190 L8 -198 L-8 -190 L-22 -198 L-34 -190 Z" fill="#3c2a1c"/><path d="M36 -196 L46 -186 L46 -228 L44 -228 L28 -218 Z" fill="#2d2015"/>
+  <g class="eye"><ellipse cx="-17" cy="-172" rx="12.5" ry="17" fill="#fff" stroke="#1d1d24" stroke-width="2.5"/>
+    <circle cx="-16" cy="-170" r="6.5" fill="#58a6ff"/><circle cx="-16" cy="-170" r="3.25" fill="#111"/>
+    <circle cx="-19.5" cy="-174.5" r="2.2" fill="#fff"/></g><g class="eye"><ellipse cx="17" cy="-172" rx="12.5" ry="17" fill="#fff" stroke="#1d1d24" stroke-width="2.5"/>
+    <circle cx="18" cy="-170" r="6.5" fill="#58a6ff"/><circle cx="18" cy="-170" r="3.25" fill="#111"/>
+    <circle cx="14.5" cy="-174.5" r="2.2" fill="#fff"/></g>
+  <line x1="-28" y1="-200" x2="-6" y2="-205" stroke="#2a1a14" stroke-width="5" stroke-linecap="round"/><line x1="6" y1="-205" x2="28" y2="-200" stroke="#2a1a14" stroke-width="5" stroke-linecap="round"/>
+  <ellipse cx="-30" cy="-152" rx="6" ry="3.5" fill="#ff8a8a" opacity=".35"/><ellipse cx="30" cy="-152" rx="6" ry="3.5" fill="#ff8a8a" opacity=".35"/>
+  <ellipse cx="0" cy="-146" rx="7" ry="9" fill="#3a1d12"/><ellipse cx="0" cy="-142" rx="4" ry="3" fill="#c0504d"/>
+</g>
+  <text x="200" y="56" text-anchor="middle" font-family="'Arial Black','Segoe UI Black',Impact,sans-serif" font-size="30" font-weight="900" paint-order="stroke" stroke="#000" stroke-width="7.5" stroke-linejoin="round"><tspan fill="#fff">A</tspan> <tspan fill="#fff">CASA</tspan> <tspan fill="#ffd93b">LEMBRA</tspan></text><text x="200" y="92" text-anchor="middle" font-family="'Arial Black','Segoe UI Black',Impact,sans-serif" font-size="30" font-weight="900" paint-order="stroke" stroke="#000" stroke-width="7.5" stroke-linejoin="round"><tspan fill="#fff">DE</tspan> <tspan fill="#ffd93b">TUDO</tspan></text></svg><div><small>ARQUIVO 007</small><h3>A Casa Que Lembra de Tudo</h3><p class="rule">A casa conhece suas lembranças.</p><p>Marina recebe uma carta do avô. Ele morreu há onze anos.</p></div></article><article class="card reveal" style="--c:#d9b26f"><svg class="art art-008" viewBox="0 0 400 560" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Ilustração do Arquivo 008">
+  <defs><linearGradient id="s008s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#08080c"/><stop offset="1" stop-color="#2b2530"/></linearGradient></defs>
+  <rect width="400" height="560" fill="url(#s008s)"/>
+  <g class="speed" stroke="#d9b26f" stroke-width="2" opacity=".35"><line x1="0" y1="150" x2="60" y2="150"/><line x1="73" y1="179" x2="133" y2="179"/><line x1="146" y1="208" x2="206" y2="208"/><line x1="219" y1="237" x2="279" y2="237"/><line x1="292" y1="266" x2="352" y2="266"/><line x1="365" y1="295" x2="425" y2="295"/><line x1="38" y1="324" x2="98" y2="324"/><line x1="111" y1="153" x2="171" y2="153"/><line x1="184" y1="182" x2="244" y2="182"/><line x1="257" y1="211" x2="317" y2="211"/><line x1="330" y1="240" x2="390" y2="240"/><line x1="3" y1="269" x2="63" y2="269"/><line x1="76" y1="298" x2="136" y2="298"/><line x1="149" y1="327" x2="209" y2="327"/></g>
+  <rect x="-10" y="200" width="420" height="170" rx="18" fill="#1a1a20" stroke="#bfbfc8" stroke-width="4"/>
+  <rect x="20" y="230" width="70" height="56" rx="6" fill="#ffd98a" opacity=".85" class="flicker"/><rect x="120" y="230" width="70" height="56" rx="6" fill="#ffd98a" opacity=".85" class="flicker"/><rect x="220" y="230" width="70" height="56" rx="6" fill="#ffd98a" opacity=".85" class="flicker"/><rect x="320" y="230" width="70" height="56" rx="6" fill="#ffd98a" opacity=".85" class="flicker"/>
+  <rect x="-10" y="320" width="420" height="10" fill="#bfbfc8"/>
+  <circle cx="60" cy="380" r="22" fill="#222" stroke="#888" stroke-width="4"/><circle cx="160" cy="380" r="22" fill="#222" stroke="#888" stroke-width="4"/><circle cx="260" cy="380" r="22" fill="#222" stroke="#888" stroke-width="4"/><circle cx="360" cy="380" r="22" fill="#222" stroke="#888" stroke-width="4"/>
+  <rect x="0" y="410" width="400" height="150" fill="#3a3440"/><rect x="0" y="410" width="400" height="8" fill="#e0c060"/>
+  <g transform="rotate(-10 300 470)"><rect x="236" y="440" width="140" height="70" rx="6" fill="#f3e3c3" stroke="#8b6b3a" stroke-width="3"/><text x="306" y="466" text-anchor="middle" font-family="Consolas,monospace" font-size="12" fill="#5a4020">PARTIDA</text><text x="306" y="494" text-anchor="middle" font-family="Consolas,monospace" font-size="24" font-weight="700" fill="#a0281e">23h17</text></g>
+  <g class="char bob" transform="translate(130 540) scale(1.05 1.05)">
+  <ellipse cx="0" cy="2" rx="46" ry="8" fill="#000" opacity=".28"/>
+  <rect x="-30" y="-64" width="28" height="64" rx="5" fill="#2b2f3a"/><rect x="2" y="-64" width="28" height="64" rx="5" fill="#1e2129"/>
+  <rect x="-32" y="-12" width="31" height="13" rx="4" fill="#1b1b22"/><rect x="1" y="-12" width="31" height="13" rx="4" fill="#15151b"/>
+  <rect x="-52" y="-126" width="17" height="60" rx="6" fill="#3d5a80"/><rect x="-51" y="-76" width="15" height="14" rx="5" fill="#f1c79b"/><rect x="-34" y="-128" width="68" height="68" rx="7" fill="#3d5a80"/><rect x="22" y="-128" width="12" height="68" rx="5" fill="#2c415c"/><rect x="35" y="-126" width="17" height="60" rx="6" fill="#2c415c"/><rect x="36" y="-76" width="15" height="14" rx="5" fill="#c6a37f"/>
+  <rect x="-44" y="-214" width="88" height="84" rx="16" fill="#f1c79b"/>
+  <path d="M30 -214 H28 Q44 -214 44 -198 V-146 Q44 -130 28 -130 H30 Z" fill="#c6a37f"/>
+  <rect x="-46" y="-224" width="92" height="32" rx="12" fill="#1c1c1c"/><rect x="-46" y="-206" width="14" height="30" rx="5" fill="#1c1c1c"/><rect x="32" y="-206" width="14" height="30" rx="5" fill="#151515"/><rect x="-34" y="-200" width="22" height="14" rx="5" fill="#1c1c1c"/><rect x="-12" y="-200" width="22" height="10" rx="5" fill="#1c1c1c"/><rect x="10" y="-200" width="22" height="13" rx="5" fill="#151515"/><rect x="-36" y="-222" width="50" height="7" rx="3" fill="#3e3e3e" opacity=".45"/>
+  <g class="eye"><ellipse cx="-17" cy="-172" rx="12.5" ry="14" fill="#fff" stroke="#1d1d24" stroke-width="2.5"/>
+    <circle cx="-16" cy="-170" r="8.5" fill="#9ad1ff"/><circle cx="-16" cy="-170" r="4.25" fill="#111"/>
+    <circle cx="-19.5" cy="-174.5" r="3" fill="#fff"/></g><g class="eye"><ellipse cx="17" cy="-172" rx="12.5" ry="14" fill="#fff" stroke="#1d1d24" stroke-width="2.5"/>
+    <circle cx="18" cy="-170" r="8.5" fill="#9ad1ff"/><circle cx="18" cy="-170" r="4.25" fill="#111"/>
+    <circle cx="14.5" cy="-174.5" r="3" fill="#fff"/></g>
+  <line x1="-28" y1="-199" x2="-6" y2="-195" stroke="#2a1a14" stroke-width="5" stroke-linecap="round"/><line x1="6" y1="-195" x2="28" y2="-199" stroke="#2a1a14" stroke-width="5" stroke-linecap="round"/>
+  <ellipse cx="-30" cy="-152" rx="6" ry="3.5" fill="#ff8a8a" opacity=".35"/><ellipse cx="30" cy="-152" rx="6" ry="3.5" fill="#ff8a8a" opacity=".35"/>
+  <path d="M-10 -146 L10 -146" stroke="#3a1d12" stroke-width="4.5" stroke-linecap="round"/>
+</g>
+  <text x="200" y="64" text-anchor="middle" font-family="'Arial Black','Segoe UI Black',Impact,sans-serif" font-size="30" font-weight="900" paint-order="stroke" stroke="#000" stroke-width="7.5" stroke-linejoin="round"><tspan fill="#ffd93b">DESTINO:</tspan></text><text x="200" y="100" text-anchor="middle" font-family="'Arial Black','Segoe UI Black',Impact,sans-serif" font-size="30" font-weight="900" paint-order="stroke" stroke="#000" stroke-width="7.5" stroke-linejoin="round"><tspan fill="#ffd93b">NÃO</tspan> <tspan fill="#fff">INFORMADO</tspan></text></svg><div><small>ARQUIVO 008</small><h3>O Trem Para Lugar Nenhum</h3><p class="rule">Cada estação é uma vida que poderia ter existido.</p><p>Gabriel tem medo de trens. Mesmo assim, o bilhete chega pelo correio.</p></div></article><article class="card reveal" style="--c:#ff9f43"><svg class="art art-009" viewBox="0 0 400 560" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Ilustração do Arquivo 009">
+  <defs><linearGradient id="s009s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a0f1a"/><stop offset=".55" stop-color="#d4572a"/><stop offset="1" stop-color="#ffd27a"/></linearGradient>
+  <radialGradient id="s009g"><stop offset="0" stop-color="#fff6c0"/><stop offset=".5" stop-color="#ffcf4a"/><stop offset="1" stop-color="#ffcf4a" stop-opacity="0"/></radialGradient></defs>
+  <rect width="400" height="560" fill="url(#s009s)"/>
+  <circle cx="120" cy="260" r="90" fill="url(#s009g)" class="rise"/><circle cx="290" cy="200" r="70" fill="url(#s009g)" class="rise2"/><circle cx="290" cy="200" r="34" fill="none" stroke="#ff3b3b" stroke-width="3" opacity=".6"/>
+  <g fill="#2a0f12"><rect x="0" y="330" width="52" height="240"/><rect x="40" y="304" width="46" height="240"/><rect x="90" y="278" width="52" height="240"/><rect x="150" y="252" width="46" height="240"/><rect x="200" y="330" width="52" height="240"/><rect x="250" y="304" width="46" height="240"/><rect x="300" y="278" width="52" height="240"/><rect x="350" y="252" width="46" height="240"/></g>
+  <g fill="#3a1418"><rect x="250" y="300" width="40" height="18" transform="rotate(12 270 309)"/><rect x="40" y="320" width="22" height="30"/></g>
+  <rect x="0" y="470" width="400" height="90" fill="#1d0b0d"/>
+  <g class="char bob" transform="translate(200 530) scale(1.12 1.12)">
+  <ellipse cx="0" cy="2" rx="46" ry="8" fill="#000" opacity=".28"/>
+  <rect x="-30" y="-64" width="28" height="64" rx="5" fill="#2b2f3a"/><rect x="2" y="-64" width="28" height="64" rx="5" fill="#1e2129"/>
+  <rect x="-32" y="-12" width="31" height="13" rx="4" fill="#1b1b22"/><rect x="1" y="-12" width="31" height="13" rx="4" fill="#15151b"/>
+  <rect x="-52" y="-126" width="17" height="60" rx="6" fill="#2a9d8f"/><rect x="-51" y="-76" width="15" height="14" rx="5" fill="#f1c79b"/><rect x="-34" y="-128" width="68" height="68" rx="7" fill="#2a9d8f"/><rect x="22" y="-128" width="12" height="68" rx="5" fill="#1e7167"/><rect x="35" y="-126" width="17" height="60" rx="6" fill="#1e7167"/><rect x="36" y="-76" width="15" height="14" rx="5" fill="#c6a37f"/>
+  <rect x="-44" y="-214" width="88" height="84" rx="16" fill="#f1c79b"/>
+  <path d="M30 -214 H28 Q44 -214 44 -198 V-146 Q44 -130 28 -130 H30 Z" fill="#c6a37f"/>
+  <rect x="-46" y="-224" width="92" height="32" rx="12" fill="#24160e"/><rect x="-46" y="-206" width="14" height="30" rx="5" fill="#24160e"/><rect x="32" y="-206" width="14" height="30" rx="5" fill="#1b110b"/><rect x="-34" y="-200" width="22" height="14" rx="5" fill="#24160e"/><rect x="-12" y="-200" width="22" height="10" rx="5" fill="#24160e"/><rect x="10" y="-200" width="22" height="13" rx="5" fill="#1b110b"/><rect x="-36" y="-222" width="50" height="7" rx="3" fill="#453932" opacity=".45"/>
+  <g class="eye"><ellipse cx="-17" cy="-172" rx="12.5" ry="17" fill="#fff" stroke="#1d1d24" stroke-width="2.5"/>
+    <circle cx="-16" cy="-170" r="6.5" fill="#e9c46a"/><circle cx="-16" cy="-170" r="3.25" fill="#111"/>
+    <circle cx="-19.5" cy="-174.5" r="2.2" fill="#fff"/></g><g class="eye"><ellipse cx="17" cy="-172" rx="12.5" ry="17" fill="#fff" stroke="#1d1d24" stroke-width="2.5"/>
+    <circle cx="18" cy="-170" r="6.5" fill="#e9c46a"/><circle cx="18" cy="-170" r="3.25" fill="#111"/>
+    <circle cx="14.5" cy="-174.5" r="2.2" fill="#fff"/></g>
+  <line x1="-28" y1="-203" x2="-6" y2="-206" stroke="#2a1a14" stroke-width="5" stroke-linecap="round"/><line x1="6" y1="-206" x2="28" y2="-203" stroke="#2a1a14" stroke-width="5" stroke-linecap="round"/>
+  <ellipse cx="-30" cy="-152" rx="6" ry="3.5" fill="#ff8a8a" opacity=".35"/><ellipse cx="30" cy="-152" rx="6" ry="3.5" fill="#ff8a8a" opacity=".35"/>
+  <rect x="-10" y="-154" width="20" height="16" rx="6" fill="#3a1d12"/>
+</g>
+  <text x="200" y="60" text-anchor="middle" font-family="'Arial Black','Segoe UI Black',Impact,sans-serif" font-size="30" font-weight="900" paint-order="stroke" stroke="#000" stroke-width="7.5" stroke-linejoin="round"><tspan fill="#fff">O</tspan> <tspan fill="#ffd93b">SOL</tspan> <tspan fill="#fff">NASCEU</tspan></text><text x="200" y="96" text-anchor="middle" font-family="'Arial Black','Segoe UI Black',Impact,sans-serif" font-size="30" font-weight="900" paint-order="stroke" stroke="#000" stroke-width="7.5" stroke-linejoin="round"><tspan fill="#ffd93b">DUAS</tspan> <tspan fill="#fff">VEZES</tspan></text></svg><div><small>ARQUIVO 009</small><h3>O Sol Nasceu Duas Vezes</h3><p class="rule">Todos os dias, o sol nasce de novo.</p><p>Às 8h43, o céu escurece por onze segundos e os relógios param.</p></div></article><article class="card reveal" style="--c:#ff2a2a"><svg class="art art-010" viewBox="0 0 400 560" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Ilustração do Arquivo 010">
+  <defs><radialGradient id="s010s" cx=".5" cy=".45" r=".7"><stop offset="0" stop-color="#f4f1ee"/><stop offset=".6" stop-color="#c9c4c2"/><stop offset="1" stop-color="#5a1010"/></radialGradient></defs>
+  <rect width="400" height="560" fill="url(#s010s)"/>
+  <polygon points="0,560 400,560 300,380 100,380" fill="#e5e0dc"/><line x1="100" y1="380" x2="300" y2="380" stroke="#b9b2ae" stroke-width="2"/>
+  <g class="pulse" transform="translate(200 230)" fill="none" stroke="#e01b1b" stroke-width="11.200000000000001" stroke-linecap="round">
+    <circle r="70"/><line x1="0" y1="-87.5" x2="0" y2="87.5"/>
+    <line x1="-52.5" y1="-24.5" x2="-14" y2="-24.5"/><line x1="14" y1="24.5" x2="52.5" y2="24.5"/></g>
+  <rect x="150" y="430" width="100" height="40" rx="4" fill="#fff" stroke="#999"/>
+  <g class="char bob" transform="translate(105 520) scale(1 1)">
+  <ellipse cx="0" cy="2" rx="46" ry="8" fill="#000" opacity=".28"/>
+  <rect x="-30" y="-64" width="28" height="64" rx="5" fill="#8a9bab"/><rect x="2" y="-64" width="28" height="64" rx="5" fill="#616d78"/>
+  <rect x="-32" y="-12" width="31" height="13" rx="4" fill="#1b1b22"/><rect x="1" y="-12" width="31" height="13" rx="4" fill="#15151b"/>
+  <rect x="-52" y="-126" width="17" height="60" rx="6" fill="#f1f1f1"/><rect x="-51" y="-76" width="15" height="14" rx="5" fill="#f1c79b"/><rect x="-34" y="-128" width="68" height="68" rx="7" fill="#f1f1f1"/><rect x="22" y="-128" width="12" height="68" rx="5" fill="#aeaeae"/><rect x="35" y="-126" width="17" height="60" rx="6" fill="#aeaeae"/><rect x="36" y="-76" width="15" height="14" rx="5" fill="#c6a37f"/>
+  <rect x="-44" y="-214" width="88" height="84" rx="16" fill="#f1c79b"/>
+  <path d="M30 -214 H28 Q44 -214 44 -198 V-146 Q44 -130 28 -130 H30 Z" fill="#c6a37f"/>
+  <rect x="-46" y="-224" width="92" height="32" rx="12" fill="#2d2d2d"/><rect x="-46" y="-206" width="14" height="30" rx="5" fill="#2d2d2d"/><rect x="32" y="-206" width="14" height="30" rx="5" fill="#222222"/><rect x="-34" y="-200" width="22" height="14" rx="5" fill="#2d2d2d"/><rect x="-12" y="-200" width="22" height="10" rx="5" fill="#2d2d2d"/><rect x="10" y="-200" width="22" height="13" rx="5" fill="#222222"/><rect x="-36" y="-222" width="50" height="7" rx="3" fill="#4d4d4d" opacity=".45"/>
+  <g class="eye"><ellipse cx="-17" cy="-172" rx="12.5" ry="14" fill="#fff" stroke="#1d1d24" stroke-width="2.5"/>
+    <circle cx="-16" cy="-170" r="8.5" fill="#3d8bff"/><circle cx="-16" cy="-170" r="4.25" fill="#111"/>
+    <circle cx="-19.5" cy="-174.5" r="3" fill="#fff"/></g><g class="eye"><ellipse cx="17" cy="-172" rx="12.5" ry="14" fill="#fff" stroke="#1d1d24" stroke-width="2.5"/>
+    <circle cx="18" cy="-170" r="8.5" fill="#3d8bff"/><circle cx="18" cy="-170" r="4.25" fill="#111"/>
+    <circle cx="14.5" cy="-174.5" r="3" fill="#fff"/></g>
+  <line x1="-28" y1="-199" x2="-6" y2="-195" stroke="#2a1a14" stroke-width="5" stroke-linecap="round"/><line x1="6" y1="-195" x2="28" y2="-199" stroke="#2a1a14" stroke-width="5" stroke-linecap="round"/>
+  <ellipse cx="-30" cy="-152" rx="6" ry="3.5" fill="#ff8a8a" opacity=".35"/><ellipse cx="30" cy="-152" rx="6" ry="3.5" fill="#ff8a8a" opacity=".35"/>
+  <path d="M-10 -146 L10 -146" stroke="#3a1d12" stroke-width="4.5" stroke-linecap="round"/>
+</g>
+  <g class="glitch"><g class="char " transform="translate(295 520) scale(-1 1)">
+  <ellipse cx="0" cy="2" rx="46" ry="8" fill="#000" opacity=".28"/>
+  <rect x="-30" y="-64" width="28" height="64" rx="5" fill="#8a9bab"/><rect x="2" y="-64" width="28" height="64" rx="5" fill="#616d78"/>
+  <rect x="-32" y="-12" width="31" height="13" rx="4" fill="#1b1b22"/><rect x="1" y="-12" width="31" height="13" rx="4" fill="#15151b"/>
+  <rect x="-52" y="-126" width="17" height="60" rx="6" fill="#f1f1f1"/><rect x="-51" y="-76" width="15" height="14" rx="5" fill="#f1c79b"/><rect x="-34" y="-128" width="68" height="68" rx="7" fill="#f1f1f1"/><rect x="22" y="-128" width="12" height="68" rx="5" fill="#aeaeae"/><rect x="35" y="-126" width="17" height="60" rx="6" fill="#aeaeae"/><rect x="36" y="-76" width="15" height="14" rx="5" fill="#c6a37f"/>
+  <rect x="-44" y="-214" width="88" height="84" rx="16" fill="#f1c79b"/>
+  <path d="M30 -214 H28 Q44 -214 44 -198 V-146 Q44 -130 28 -130 H30 Z" fill="#c6a37f"/>
+  <rect x="-46" y="-224" width="92" height="32" rx="12" fill="#2d2d2d"/><rect x="-46" y="-206" width="14" height="30" rx="5" fill="#2d2d2d"/><rect x="32" y="-206" width="14" height="30" rx="5" fill="#222222"/><rect x="-34" y="-200" width="22" height="14" rx="5" fill="#2d2d2d"/><rect x="-12" y="-200" width="22" height="10" rx="5" fill="#2d2d2d"/><rect x="10" y="-200" width="22" height="13" rx="5" fill="#222222"/><rect x="-36" y="-222" width="50" height="7" rx="3" fill="#4d4d4d" opacity=".45"/>
+  <g class="eye"><ellipse cx="-17" cy="-172" rx="12.5" ry="14" fill="#fff" stroke="#1d1d24" stroke-width="2.5"/>
+    <circle cx="-16" cy="-170" r="8.5" fill="#ff4040"/><circle cx="-16" cy="-170" r="4.25" fill="#111"/>
+    <circle cx="-19.5" cy="-174.5" r="3" fill="#fff"/></g><g class="eye"><ellipse cx="17" cy="-172" rx="12.5" ry="14" fill="#fff" stroke="#1d1d24" stroke-width="2.5"/>
+    <circle cx="18" cy="-170" r="8.5" fill="#ff4040"/><circle cx="18" cy="-170" r="4.25" fill="#111"/>
+    <circle cx="14.5" cy="-174.5" r="3" fill="#fff"/></g>
+  <line x1="-28" y1="-196" x2="-6" y2="-197" stroke="#2a1a14" stroke-width="5" stroke-linecap="round"/><line x1="6" y1="-197" x2="28" y2="-196" stroke="#2a1a14" stroke-width="5" stroke-linecap="round"/>
+  <ellipse cx="-30" cy="-152" rx="6" ry="3.5" fill="#ff8a8a" opacity=".35"/><ellipse cx="30" cy="-152" rx="6" ry="3.5" fill="#ff8a8a" opacity=".35"/>
+  <path d="M-12 -150 Q0 -138 12 -150" stroke="#3a1d12" stroke-width="4" fill="none" stroke-linecap="round"/>
+</g></g>
+  <text x="200" y="60" text-anchor="middle" font-family="'Arial Black','Segoe UI Black',Impact,sans-serif" font-size="28" font-weight="900" paint-order="stroke" stroke="#000" stroke-width="7" stroke-linejoin="round"><tspan fill="#fff">QUAL</tspan> <tspan fill="#fff">DE</tspan> <tspan fill="#ffd93b">VOCÊS</tspan></text><text x="200" y="94" text-anchor="middle" font-family="'Arial Black','Segoe UI Black',Impact,sans-serif" font-size="28" font-weight="900" paint-order="stroke" stroke="#000" stroke-width="7" stroke-linejoin="round"><tspan fill="#fff">É</tspan> <tspan fill="#fff">O</tspan> <tspan fill="#fff">VERDADEIRO?</tspan></text></svg><div><small>ARQUIVO 010</small><h3>O Lugar Onde Tudo Começou</h3><p class="rule">Não foi o mundo que quebrou?</p><p>Uma caixa enterrada, uma porta de aço e um símbolo vermelho.</p></div></article></div>
+</div></section>
+
+<section class="demo" id="teste"><div class="wrap">
+  <div class="k">Experimente</div><h2>Sua primeira <em>escolha</em></h2>
+  <p class="lead">Um gostinho do Arquivo 001. Ninguém na cidade consegue dormir, e uma contagem começou.</p>
+  <div class="box">
+    <div id="question">
+      <div class="count" id="count">00:28</div>
+      <h3 style="margin-bottom:18px">O que Theo deve fazer?</h3>
+      <div class="opts">
+        <button class="opt" type="button" data-c="Desligar a máquina"><i>A</i><b>Desligar a máquina</b></button>
+        <button class="opt" type="button" data-c="Devolver as consciências"><i>B</i><b>Devolver as consciências</b></button>
+      </div>
+    </div>
+    <div class="result" id="result">
+      <h3>Você escolheu: <em id="chosen"></em></h3>
+      <p>A decisão foi registrada. O que ela provoca está dentro do arquivo.</p>
+      <a class="buy " href="https://pay.kiwify.com.br/K8hcUir" rel="noopener">DESCOBRIR O FINAL →</a>
+      <button class="again" type="button" id="again">escolher de novo</button>
+    </div>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <div class="k">O que vem no livro</div><h2>Leia <em>do seu jeito</em></h2>
+  <div class="three">
+    <div class="tile reveal"><h3>🎧 Versão interativa</h3><p>Ilustrações animadas, escolhas clicáveis e uma trilha para cada arquivo. Abre no navegador, sem internet.</p></div>
+    <div class="tile reveal"><h3>📄 PDF</h3><p>Para ler em qualquer aparelho ou imprimir. Os quadros de escolha levam direto ao final.</p></div>
+    <div class="tile reveal"><h3>🧭 Guia de leitura</h3><p>Mostra como abrir cada versão no computador e no celular.</p></div>
+  </div>
+</div></section>
+
+<section><div class="wrap" style="max-width:760px">
+  <div class="k">Dúvidas</div><h2>Antes de abrir</h2>
+  <details><summary>Funciona no celular?</summary><p>Sim. No iPhone, a forma mais simples é o PDF, porque o arquivo interativo aberto direto só mostra uma prévia. No Android, o interativo costuma abrir pelo Chrome, mas isso varia de aparelho.</p></details>
+  <details><summary>Preciso instalar algum aplicativo?</summary><p>Não. A versão interativa abre no navegador e o PDF em qualquer leitor de PDF.</p></details>
+  <details><summary>O PDF tem música?</summary><p>Não. Música e animações estão na versão interativa. O PDF tem o texto completo, as ilustrações e as escolhas.</p></details>
+  <details><summary>Posso ler os dois finais?</summary><p>Pode. Cada arquivo tem os finais A e B, e você pode voltar e escolher de novo.</p></details>
+</div></section>
+
+<section class="final"><div class="wrap">
+  <svg viewBox="0 0 24 24" width="90" height="90" aria-hidden="true"><g class="" transform="translate(12 12)" fill="none" stroke="#ff2a2a" stroke-width="2" stroke-linecap="round">
+    <circle r="8"/><line x1="0" y1="-10" x2="0" y2="10"/>
+    <line x1="-6" y1="-2.8" x2="-1.6" y2="-2.8"/><line x1="1.6" y1="2.8" x2="6" y2="2.8"/></g></svg>
+  <h2>A ruptura já começou.<br><em>E você, vai escolher o quê?</em></h2>
+  <a class="buy pulse" href="https://pay.kiwify.com.br/K8hcUir" rel="noopener">QUERO MEUS ARQUIVOS →</a>
+  <p class="lead" style="margin:18px auto 0;font-size:.85rem">O pagamento é feito na página da Kiwify.</p>
+</div></section>
+
+<footer>Arquivos da Ruptura · Volume 001</footer>
+<a class="buy float" href="https://pay.kiwify.com.br/K8hcUir" rel="noopener">QUERO O LIVRO →</a>
+<div id="glitch">RUPTURA</div>
+
+<script>// Trilha sonora gerada ao vivo com Web Audio: um tema por arquivo, sem arquivos de áudio.
+const Music = (() => {
+  let ctx = null, master, comp, verb, verbIn, noiseBuf, timer = null;
+  let current = null, volume = 0.55, muted = false;
+  const themes = new Set();
+  const mtof = m => 440 * Math.pow(2, (m - 69) / 12);
+
+  function impulse(sec, decay) {
+    const len = ctx.sampleRate * sec, b = ctx.createBuffer(2, len, ctx.sampleRate);
+    for (let c = 0; c < 2; c++) { const d = b.getChannelData(c); for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, decay); }
+    return b;
+  }
+  function init() {
+    ctx = new (window.AudioContext || window.webkitAudioContext)();
+    comp = ctx.createDynamicsCompressor(); comp.threshold.value = -18; comp.ratio.value = 3;
+    master = ctx.createGain(); master.gain.value = muted ? 0 : volume;
+    master.connect(comp); comp.connect(ctx.destination);
+    verb = ctx.createConvolver(); verb.buffer = impulse(3.8, 2.4);
+    verbIn = ctx.createGain(); verbIn.connect(verb); verb.connect(master);
+    noiseBuf = ctx.createBuffer(1, ctx.sampleRate * 2, ctx.sampleRate);
+    const d = noiseBuf.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+    timer = setInterval(schedule, 25);
+  }
+  function schedule() {
+    const ahead = ctx.currentTime + 0.15;
+    for (const th of themes) {
+      if (!th.active) continue;
+      while (th.next < ahead) { try { th.step(th.i, th.next) } catch (e) { } th.i++; th.next += th.spb; }
+    }
+  }
+
+  // ---------- vozes ----------
+  function env(th, t, a, hold, r, g, wet) {
+    const e = ctx.createGain();
+    e.gain.setValueAtTime(0.0001, t);
+    e.gain.linearRampToValueAtTime(g, t + a);
+    e.gain.setValueAtTime(g, t + Math.max(a, hold));
+    e.gain.exponentialRampToValueAtTime(0.0001, t + Math.max(a, hold) + r);
+    e.connect(th.dry);
+    if (wet) { const s = ctx.createGain(); s.gain.value = wet; e.connect(s); s.connect(th.wet); }
+    return e;
+  }
+  function tone(th, t, f, d, o = {}) {
+    const { type = 'sine', a = 0.01, r = 0.4, g = 0.15, det = 0, lp = 0, q = 0.7, glide = 0, wet = 0.3, vib = 0, vibDepth = 14 } = o;
+    const osc = ctx.createOscillator(); osc.type = type; osc.detune.value = det;
+    osc.frequency.setValueAtTime(f, t);
+    if (glide) osc.frequency.exponentialRampToValueAtTime(glide, t + d);
+    const end = t + Math.max(a, d) + r + 0.05;
+    if (vib) { const l = ctx.createOscillator(), lg = ctx.createGain(); l.frequency.value = vib; lg.gain.value = vibDepth; l.connect(lg); lg.connect(osc.detune); l.start(t); l.stop(end); }
+    let node = osc;
+    if (lp) { const fl = ctx.createBiquadFilter(); fl.type = 'lowpass'; fl.frequency.value = lp; fl.Q.value = q; osc.connect(fl); node = fl; }
+    node.connect(env(th, t, a, d, r, g, wet));
+    osc.start(t); osc.stop(end);
+  }
+  const bell = (th, t, m, g = 0.08, wet = 0.5) => { const f = mtof(m); tone(th, t, f, 0.01, { a: 0.003, r: 1.6, g, wet }); tone(th, t, f * 2.76, 0.01, { a: 0.002, r: 0.6, g: g * 0.35, wet }); };
+  const pluck = (th, t, m, g = 0.1, wet = 0.35) => tone(th, t, mtof(m), 0.02, { type: 'triangle', a: 0.004, r: 0.45, g, wet });
+  const pad = (th, t, ms, d, o = {}) => ms.forEach((m, k) => {
+    tone(th, t, mtof(m), d, { type: o.type || 'sawtooth', a: o.a ?? 1.2, r: o.r ?? 1.6, g: (o.g ?? 0.03), lp: o.lp ?? 900, det: k % 2 ? 7 : -7, wet: o.wet ?? 0.5, vib: o.vib || 0, vibDepth: o.vibDepth || 10 });
+  });
+  function noise(th, t, d, o = {}) {
+    const { type = 'bandpass', f = 1000, q = 1, g = 0.15, a = 0.002, r = 0.05, wet = 0.1, sweep = 0 } = o;
+    const s = ctx.createBufferSource(); s.buffer = noiseBuf;
+    const fl = ctx.createBiquadFilter(); fl.type = type; fl.Q.value = q; fl.frequency.setValueAtTime(f, t);
+    if (sweep) fl.frequency.exponentialRampToValueAtTime(sweep, t + d);
+    s.connect(fl); fl.connect(env(th, t, a, d, r, g, wet));
+    s.start(t, Math.random() * 1.5); s.stop(t + d + r + 0.1);
+  }
+  function kick(th, t, g = 0.5, from = 110, to = 38) {
+    const o = ctx.createOscillator(); o.frequency.setValueAtTime(from, t); o.frequency.exponentialRampToValueAtTime(to, t + 0.16);
+    o.connect(env(th, t, 0.004, 0.02, 0.32, g, 0.05)); o.start(t); o.stop(t + 0.45);
+  }
+  function bed(th, o = {}) {
+    const { type = 'lowpass', f = 600, q = 0.7, g = 0.06, lfo = 0.1, depth = 0.04, ff = 0, fdepth = 0 } = o;
+    const s = ctx.createBufferSource(); s.buffer = noiseBuf; s.loop = true;
+    const fl = ctx.createBiquadFilter(); fl.type = type; fl.frequency.value = f; fl.Q.value = q;
+    const gn = ctx.createGain(); gn.gain.value = g;
+    s.connect(fl); fl.connect(gn); gn.connect(th.dry);
+    const l = ctx.createOscillator(), lg = ctx.createGain(); l.frequency.value = lfo; lg.gain.value = depth; l.connect(lg); lg.connect(gn.gain);
+    th.nodes.push(s, l);
+    if (ff) { const l2 = ctx.createOscillator(), lg2 = ctx.createGain(); l2.frequency.value = ff; lg2.gain.value = fdepth; l2.connect(lg2); lg2.connect(fl.frequency); l2.start(); th.nodes.push(l2); }
+    s.start(); l.start();
+  }
+
+  // ---------- temas ----------
+  const CH = { Am: [57, 60, 64], F: [53, 57, 60], Dm: [50, 53, 57], E: [52, 56, 59], Bb: [46, 50, 53], Gm: [43, 46, 50], A: [45, 49, 52], C: [48, 52, 55], G: [43, 47, 50] };
+  const T = {
+    menu: { bpm: 60, setup: th => bed(th, { f: 300, g: 0.025, lfo: 0.05, depth: 0.015 }), step(th, i, t) {
+      const bar = Math.floor(i / 16), s = i % 16, prog = [CH.Dm, CH.Bb, CH.Gm, CH.A][bar % 4];
+      if (s === 0) { pad(th, t, prog, 3.6, { g: 0.022, lp: 700 }); tone(th, t, mtof(prog[0] - 12), 3.5, { a: 0.5, r: 1.5, g: 0.09, wet: 0.2 }); }
+      const mel = [74, 77, 81, 79, 72, 76];
+      if ([0, 6, 10].includes(s) && (bar + s) % 3 !== 2) bell(th, t, mel[(bar * 3 + s) % mel.length], 0.05);
+    } },
+    '001': { bpm: 60, setup: th => bed(th, { f: 220, g: 0.02 }), step(th, i, t) {
+      const bar = Math.floor(i / 16), s = i % 16, prog = [CH.Am, CH.F, CH.Dm, CH.E][bar % 4];
+      if (s % 4 === 0) noise(th, t, 0.01, { type: 'highpass', f: s % 8 ? 2600 : 3400, g: 0.06, r: 0.03, wet: 0.05 });
+      if (s === 0) { pad(th, t, prog, 3.7, { type: 'triangle', g: 0.045, lp: 1200 }); tone(th, t, mtof(prog[0] - 24), 3.6, { a: 0.4, g: 0.1, wet: 0.1 }); }
+      if (s % 8 === 2) bell(th, t, prog[(bar + s) % 3] + 24, 0.045);
+      if (bar % 4 === 3 && [12, 13, 14].includes(s)) tone(th, t, 220, 0.06, { type: 'square', g: 0.025, lp: 900, r: 0.05, wet: 0.3 });
+    } },
+    '002': { bpm: 84, setup: th => bed(th, { type: 'bandpass', f: 700, q: 0.6, g: 0.05, lfo: 0.08, depth: 0.04, ff: 0.05, fdepth: 400 }), step(th, i, t) {
+      const bar = Math.floor(i / 16), s = i % 16;
+      const roots = [64, 60, 67, 62][bar % 4];
+      if (s === 0) { pad(th, t, [roots - 12, roots - 5, roots + 2], 2.8, { type: 'triangle', g: 0.05, lp: 1600, wet: 0.6 }); }
+      if (s % 2 === 0) { const arp = [0, 3, 7, 10, 14, 17, 21, 19]; pluck(th, t, roots + arp[(s / 2 + bar) % 8], 0.05, 0.55); }
+      if (bar % 4 === 2 && s === 8) noise(th, t, 1.8, { type: 'bandpass', f: 300, sweep: 4000, q: 3, g: 0.06, a: 1.6, r: 0.2, wet: 0.4 });
+    } },
+    '003': { bpm: 100, setup: () => { }, step(th, i, t) {
+      const bar = Math.floor(i / 16), s = i % 32;
+      const mel = [72, 0, 75, 0, 79, 0, 75, 0, 74, 0, 77, 0, 80, 0, 77, 0, 72, 0, 75, 0, 79, 0, 84, 0, 83, 0, 79, 0, 74, 0, 0, 0];
+      if (mel[s]) bell(th, t, mel[s], 0.06, 0.35);
+      if (i % 16 === 0) pad(th, t, bar % 2 ? [44, 48, 51] : [48, 51, 55], 2.3, { type: 'triangle', g: 0.04, lp: 1100 });
+      if (i % 4 === 0) noise(th, t, 0.008, { type: 'highpass', f: 5000, g: 0.025, wet: 0 });
+      if (bar % 8 === 7 && i % 16 < 12 && i % 2 === 0) { tone(th, t, 1568, 0.06, { type: 'square', g: 0.02, lp: 3000, r: 0.08 }); tone(th, t + 0.07, 1318, 0.06, { type: 'square', g: 0.02, lp: 3000, r: 0.08 }); }
+    } },
+    '004': { bpm: 120, setup: th => bed(th, { type: 'highpass', f: 2500, g: 0.035, lfo: 0.2, depth: 0.01 }), step(th, i, t) {
+      const bar = Math.floor(i / 16), s = i % 16, root = [45, 45, 41, 43][bar % 4];
+      noise(th, t, 0.005, { type: 'highpass', f: s % 4 ? 6000 : 3500, g: s % 4 ? 0.012 : 0.05, wet: 0 });
+      if (s % 2 === 0) tone(th, t, mtof(root - 12), 0.12, { type: 'sawtooth', lp: 260, g: 0.08, r: 0.08, wet: 0 });
+      if (s === 0 && bar % 2 === 0) pad(th, t, [root + 12, root + 15, root + 19], 3.8, { g: 0.02, lp: 800 });
+      if (bar % 4 === 3 && s === 0) tone(th, t, mtof(root + 24), 1.95, { type: 'sawtooth', a: 1.9, r: 0.02, g: 0.05, lp: 2000, wet: 0.6 });
+      if (s === 8 && bar % 2) bell(th, t, root + 36, 0.03);
+    } },
+    '005': { bpm: 96, perBar: 12, setup: () => { }, step(th, i, t) {
+      const bar = Math.floor(i / 12), s = i % 12, prog = [[42, 45, 49], [47, 50, 54], [49, 53, 56], [42, 45, 49]][bar % 4];
+      if (s === 0) tone(th, t, mtof(prog[0] - 12), 0.5, { type: 'triangle', g: 0.14, r: 0.3, wet: 0.1 });
+      if (s === 4 || s === 8) prog.forEach((m, k) => tone(th, t, mtof(m + 12), 0.18, { type: 'square', lp: 1400, g: 0.018, r: 0.2, det: k * 9 - 9, wet: 0.3, vib: 5, vibDepth: 25 }));
+      const mel = [66, 0, 0, 69, 0, 73, 71, 0, 0, 0, 69, 0, 68, 0, 0, 66, 0, 65, 66, 0, 0, 0, 0, 0];
+      const m = mel[(bar % 2) * 12 + s]; if (m) tone(th, t, mtof(m + 12), 0.4, { type: 'sine', a: 0.03, g: 0.05, r: 0.5, vib: 4.5, vibDepth: 35, wet: 0.5 });
+    } },
+    '006': { bpm: 50, setup: th => bed(th, { f: 500, g: 0.08, lfo: 0.12, depth: 0.07, ff: 0.07, fdepth: 250 }), step(th, i, t) {
+      const bar = Math.floor(i / 16), s = i % 16;
+      if (s === 0 && bar % 2 === 0) { tone(th, t, mtof(26), 9, { a: 3, r: 4, g: 0.16, wet: 0.2 }); tone(th, t, mtof(33), 9, { a: 4, r: 4, g: 0.07, wet: 0.3 }); pad(th, t, [50, 57, 62], 8, { type: 'triangle', g: 0.03, lp: 700, a: 3, r: 4 }); }
+      if (s === 4 && bar % 4 === 1) { tone(th, t, 210, 3.2, { glide: 330, a: 0.8, r: 1.2, g: 0.05, wet: 0.9, vib: 3, vibDepth: 20 }); tone(th, t + 3.4, 330, 2.2, { glide: 160, a: 0.4, r: 1.5, g: 0.045, wet: 0.9 }); }
+      if (s % 5 === 3 && Math.random() < 0.3) tone(th, t, 900 + Math.random() * 900, 0.03, { glide: 1800, a: 0.002, r: 0.06, g: 0.02, wet: 0.6 });
+    } },
+    '007': { bpm: 72, perBar: 12, setup: th => bed(th, { f: 180, g: 0.02 }), step(th, i, t) {
+      const bar = Math.floor(i / 12), s = i % 12;
+      const mel = [76, 0, 0, 0, 74, 0, 72, 0, 0, 0, 71, 0, 69, 0, 0, 0, 72, 0, 76, 0, 0, 0, 74, 0, 72, 0, 0, 0, 71, 0, 69, 0, 0, 0, 68, 0, 69, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0];
+      const m = mel[(bar % 4) * 12 + s]; if (m) bell(th, t, m + 12, 0.055, 0.45);
+      if (s === 0) { const r = [57, 53, 50, 52][bar % 4]; pad(th, t, [r, r + 3 + (r === 52 ? 1 : 0), r + 7], 2.3, { type: 'triangle', g: 0.03, lp: 900 }); }
+      if (bar % 6 === 5 && s === 6) noise(th, t, 0.9, { type: 'bandpass', f: 260, sweep: 140, q: 8, g: 0.12, a: 0.05, r: 0.2, wet: 0.4 });
+    } },
+    '008': { bpm: 132, setup: th => bed(th, { type: 'lowpass', f: 180, g: 0.05 }), step(th, i, t) {
+      const bar = Math.floor(i / 16), s = i % 16;
+      if (s % 2 === 0) noise(th, t, 0.04, { type: 'bandpass', f: 1800, q: 0.8, g: [0.1, 0.04, 0.07, 0.04][(s / 2) % 4], r: 0.06, wet: 0.05 });
+      const bass = [38, 38, 41, 38, 43, 41, 38, 36]; if (s % 2 === 0) tone(th, t, mtof(bass[(s / 2) % 8] - 12), 0.14, { type: 'sawtooth', lp: 380, g: 0.07, r: 0.1, wet: 0 });
+      if (s === 0) { kick(th, t, 0.25); if (bar % 2 === 0) pad(th, t, CH.Dm.map(m => m + 12), 3.4, { g: 0.018, lp: 1100 }); }
+      if (bar % 8 === 6 && s === 0) { tone(th, t, 587, 1.6, { type: 'sine', a: 0.1, r: 0.6, g: 0.05, glide: 560, wet: 0.7 }); tone(th, t, 740, 1.6, { type: 'sine', a: 0.1, r: 0.6, g: 0.04, glide: 700, wet: 0.7 }); }
+    } },
+    '009': { bpm: 76, setup: th => bed(th, { f: 1200, g: 0.015 }), step(th, i, t) {
+      const bar = Math.floor(i / 16), s = i % 16, minor = Math.floor(bar / 2) % 2 === 1;
+      const ch = minor ? [60, 63, 67, 70] : [60, 64, 67, 71];
+      if (s === 0 && bar % 2 === 0) { pad(th, t, ch, 6.2, { g: 0.03, lp: minor ? 900 : 1800, wet: 0.6 }); tone(th, t, mtof(36), 6, { a: 1, r: 1.5, g: 0.1, wet: 0.1 }); }
+      if (s % 2 === 0 && (s + bar) % 3 !== 1) bell(th, t, ch[(s / 2) % 4] + 24, minor ? 0.03 : 0.045, 0.6);
+      if (bar % 4 === 3 && s === 12) noise(th, t, 0.8, { type: 'lowpass', f: 200, sweep: 3000, g: 0.05, a: 0.7, r: 0.2, wet: 0.5 });
+    } },
+    '010': { bpm: 64, setup: th => bed(th, { f: 140, g: 0.03, lfo: 0.03, depth: 0.02 }), step(th, i, t) {
+      const bar = Math.floor(i / 16), s = i % 16;
+      if (s === 0) { kick(th, t, 0.4, 80, 32); }
+      if (s === 3) { kick(th, t, 0.25, 70, 30); }
+      if (s === 0 && bar % 2 === 0) pad(th, t, [38, 45, 50, 53, 57], 7, { g: 0.022, lp: 750, a: 2.5, r: 3 });
+      const motif = { 4: 74, 8: 77, 12: 72 }; if (bar % 2 === 1 && motif[s]) bell(th, t, motif[s], 0.05, 0.7);
+      if (Math.random() < 0.04) tone(th, t, 2000 + Math.random() * 3000, 0.02, { type: 'square', g: 0.012, r: 0.02, wet: 0.2 });
+    } },
+  };
+
+  function make(id) {
+    const def = T[id] || T.menu;
+    const bus = ctx.createGain(), wetBus = ctx.createGain();
+    bus.gain.setValueAtTime(0.0001, ctx.currentTime); bus.gain.exponentialRampToValueAtTime(1, ctx.currentTime + 2.5);
+    wetBus.gain.setValueAtTime(0.0001, ctx.currentTime); wetBus.gain.exponentialRampToValueAtTime(1, ctx.currentTime + 2.5);
+    bus.connect(master); wetBus.connect(verbIn);
+    const th = { id, dry: bus, wet: wetBus, bus, wetBus, nodes: [], active: true, i: 0, next: ctx.currentTime + 0.1, spb: 60 / def.bpm / 4 };
+    th.step = (i, t) => def.step(th, i, t);
+    def.setup(th);
+    return th;
+  }
+  function retire(th) {
+    th.active = false;
+    const now = ctx.currentTime;
+    for (const g of [th.bus.gain, th.wetBus.gain]) { g.cancelScheduledValues(now); g.setValueAtTime(g.value || 0.0001, now); g.exponentialRampToValueAtTime(0.0001, now + 2); }
+    setTimeout(() => { th.nodes.forEach(n => { try { n.stop() } catch (e) { } }); themes.delete(th); try { th.bus.disconnect(); th.wetBus.disconnect(); } catch (e) { } }, 6000);
+  }
+  return {
+    get ready() { return !!ctx; },
+    start() {
+      if (!ctx) {
+        init();
+        // celular: o áudio é suspenso ao sair do app; retoma na volta ou no próximo toque
+        const wake = () => { if (ctx.state !== 'running') ctx.resume(); };
+        document.addEventListener('visibilitychange', () => { if (!document.hidden) wake(); });
+        document.addEventListener('pointerdown', wake);
+      }
+      if (ctx.state === 'suspended') ctx.resume();
+    },
+    play(id) {
+      if (!ctx) return;
+      if (current && current.id === id && current.active) return;
+      if (current) retire(current);
+      current = make(id); themes.add(current);
+    },
+    sting() { // efeito da "ruptura" ao escolher
+      if (!ctx || muted) return;
+      const th = current || make('menu');
+      const t = ctx.currentTime;
+      noise(th, t, 0.7, { type: 'bandpass', f: 4000, sweep: 120, q: 2, g: 0.25, a: 0.01, r: 0.3, wet: 0.6 });
+      kick(th, t + 0.02, 0.6, 90, 25);
+      tone(th, t, 70, 1.2, { type: 'sawtooth', lp: 400, glide: 35, g: 0.12, a: 0.01, r: 0.6, wet: 0.5 });
+    },
+    setVolume(v) { volume = v; if (ctx && !muted) master.gain.setTargetAtTime(v, ctx.currentTime, 0.1); },
+    setMuted(m) { muted = m; if (ctx) master.gain.setTargetAtTime(m ? 0 : volume, ctx.currentTime, 0.1); },
+    get muted() { return muted; },
+    get volume() { return volume; },
+  };
+})();
+</script>
+<script>
+(() => {
+  const $ = s => document.querySelector(s);
+  // repassa utm_*, src e sck do anúncio para o checkout
+  const mine = new URLSearchParams(location.search);
+  document.querySelectorAll('a.buy').forEach(a => {
+    const u = new URL(a.href);
+    mine.forEach((v, k) => { if (/^(utm_|src$|sck$)/.test(k)) u.searchParams.set(k, v); });
+    a.href = u.href;
+  });
+  let on = false;
+  $('#sound').onclick = () => {
+    on = !on;
+    if (on) { Music.start(); Music.setMuted(false); Music.play('001'); } else Music.setMuted(true);
+    $('#sound').textContent = on ? '🔊 Trilha ligada' : '🔇 Ativar trilha';
+  };
+  let timer, n = 28;
+  const run = () => { clearInterval(timer); n = 28; $('#count').textContent = '00:28'; timer = setInterval(() => { n = n > 0 ? n - 1 : 28; $('#count').textContent = '00:' + String(n).padStart(2, '0'); }, 1000); };
+  document.querySelectorAll('.opt').forEach(b => b.onclick = () => {
+    clearInterval(timer);
+    if (on) Music.sting();
+    $('#glitch').classList.add('on');
+    setTimeout(() => { $('#glitch').classList.remove('on'); $('#chosen').textContent = b.dataset.c; $('#question').style.display = 'none'; $('#result').style.display = 'block'; }, 750);
+  });
+  $('#again').onclick = () => { $('#result').style.display = 'none'; $('#question').style.display = 'block'; run(); };
+  run();
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }));
+    document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+  } else document.querySelectorAll('.reveal').forEach(el => el.classList.add('in'));
+  const book = $('#book');
+  addEventListener('pointermove', e => { if (e.pointerType === 'mouse') book.style.transform = 'perspective(900px) rotateY(' + (e.clientX / innerWidth - .5) * 12 + 'deg) rotate(2deg)'; });
+})();
+</script>
+</body></html>
